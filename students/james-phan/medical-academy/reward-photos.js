@@ -404,5 +404,60 @@ export const rewardPhotos={
     "https://www.kumamoto-hsu.ac.jp/academics/images/medical-feature-img02.jpg",
     "https://www.kumamoto-hsu.ac.jp/academics/medicaltechnology/",
     "Kumamoto Health Science University · laboratory example"
+  ],
+  "simlab-1": [
+    "https://www.dmu.edu/wp-content/uploads/2024/12/DMU-Ultrasound_9723_edit-social.webp",
+    "https://www.dmu.edu/simulation-center/facilities/",
+    "Des Moines University · ultrasound training"
+  ],
+  "outdoorliving-1": [
+    "https://www.fcilondon.co.uk/site-assets/blog/content/77575/introduction-the-art-of-alfresco-culinary-luxury.jpg",
+    "https://www.fcilondon.co.uk/blog/ideas-for-outdoor-kitchen/",
+    "FCI London · outdoor kitchen inspiration"
+  ],
+  "outdoorliving-2": [
+    "https://www.tollbrothers.com/blog/wp-content/uploads/2023/07/Regency-at-Santa-Rita-Ranch_Meadow_Garey-Transitional__Covered-Patio-2-2_conversion1.jpg",
+    "https://www.tollbrothers.com/blog/28-patio-designs/",
+    "Toll Brothers · covered family terrace"
+  ],
+  "outdoorliving-3": [
+    "https://media-production.lp-cdn.com/cdn-cgi/image/format%3Dauto%2Cquality%3D85%2Cfit%3Dscale-down%2Cwidth%3D1280/https%3A/media-production.lp-cdn.com/media/tcu27vqzwq25yckukko8a433",
+    "https://amynease.com/blog/savoring-the-naples-lifestyle-dining-shopping-and-entertainment",
+    "Amy Nease · luxury outdoor living example"
+  ],
+  "boat-0": [
+    "https://cdn1.polaris.com/globalassets/bennington/2022/model/model-pages/r-series/gallery-subpage/thumb/r-media-4-thumb-lg.jpg?format=webp&v=9ebb79cb",
+    "https://www.benningtonmarine.com/en-us/r-series/r/",
+    "Bennington · R Line pontoon"
+  ],
+  "boat-3": [
+    "https://www.searay.com/adobe/dynamicmedia/deliver/dm-aid--5e1885be-860b-4840-8196-c79a6f04c628/searay-sdx-270-surf-running-port-sunset.jpg?preferwebp=true&quality=50",
+    "https://www.searay.com/us/en",
+    "Sea Ray · SDX premium boat"
+  ],
+  "safari-0": [
+    "https://africatailormade.com/content/uploads/2025/05/elephant-viewing-phinda-homestead.jpg",
+    "https://africatailormade.com/our-blog/multi-generational-safaris-uniting-families/",
+    "Africa Tailormade · guided safari experience"
+  ],
+  "safari-2": [
+    "https://www.tauck.com/-/media/Tauck/Editorial/Images/SEO-Pages/Planning-a-Family-Vacation/First-Timers-Guide/HERO-Images/Why_Guided_Travel_Right_For_Families_HERO.jpg?rev=380b420815db45038ba8a8bc64dac296",
+    "https://www.tauck.com/planning-a-family-vacation/family-travel-guide/why-guided-travel",
+    "Tauck · guided family adventure example"
+  ],
+  "safari-3": [
+    "https://miavana.com/app/uploads/2025/08/Miavana-Family-Holiday3-1024x500.jpg",
+    "https://miavana.com/family-times-and-island-tides/",
+    "Miavana · private island family holiday"
+  ],
+  "retreatweek-2": [
+    "https://insideguide.co.za/cape-town/app/uploads/2022/02/tsala-treetop-lodge-plettenberg-bay-accommodation.jpg",
+    "https://insideguide.co.za/cape-town/plettenberg-bay-accommodation/",
+    "Inside Guide · Tsala Treetop Lodge"
+  ],
+  "retreatweek-3": [
+    "https://photo.centerparcs.com/0.New-BI-2023/Visuals-LPimmersive/1200x900-MVdesktop/1200x900TF1724901.jpg",
+    "https://www.centerparcs.eu/in-en/luxury-getaways_sck",
+    "Center Parcs · multigenerational family retreat"
   ]
 };
