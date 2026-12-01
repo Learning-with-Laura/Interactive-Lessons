@@ -309,5 +309,100 @@ export const rewardPhotos={
     "https://commons.wikimedia.org/wiki/Special:FilePath/Garden_Pavilion_to_the_south_east_of_the_Usher_Gallery%2C_Temple_Gardens%2C_Lincoln%2C_July_2026.jpg?width=640",
     "https://commons.wikimedia.org/wiki/File:Garden_Pavilion_to_the_south_east_of_the_Usher_Gallery%2C_Temple_Gardens%2C_Lincoln%2C_July_2026.jpg",
     "Illustrative example · author and licence on Wikimedia source page"
+  ],
+  "sneakers-2": [
+    "https://static.luck-d.com/product/3775/main_carousel/NEW_BALANCE_9060_SEA_SALT_WHITE_U9060ECA_38767.jpg",
+    "https://www.luck-d.com/products/3775",
+    "LUCK-D · New Balance 9060"
+  ],
+  "ebike-0": [
+    "https://bicyclewarehouse.com/cdn/shop/products/giant-trance-x-advanced-e-0-carbon-electric-mountain-bike-2022-28685797261414.jpg?v=1647041906",
+    "https://bicyclewarehouse.com/collections/giant-trance-x-e",
+    "Bicycle Warehouse · Giant Trance X E+"
+  ],
+  "ebike-1": [
+    "https://www.balfesbikes.co.uk/images/products/R/Ra/Rail9GXAXS_23_36992_A_Primary.jpg?bgcolor=ffffff&format=webp&height=1998&mode=pad&quality=85&width=1998",
+    "https://www.balfesbikes.co.uk/bikes/electric-bikes/trek-rail-9-gx-axs-full-suspension-electric-mountain-bike-2024-in-black-medium__36537",
+    "Balfe's Bikes · Trek Rail"
+  ],
+  "ebike-2": [
+    "https://embed.widencdn.net/img/dorelrl/vlwh7ej670/2000px%401x/C23_C65073U_LAB71_Moterra_Neo_TRD_PD.png",
+    "https://www.cannondale.com/en/bikes/electric/e-mountain/moterra-neo/moterra-neo-lab71-c65073u",
+    "Cannondale · Moterra Neo"
+  ],
+  "sim-0": [
+    "https://www.discoazul.co.uk/uploads/media/images/cockpit-gtracer-next-level-racing-14.jpg",
+    "https://www.discoazul.co.uk/cockpit-gtracer-next-level-racing.html",
+    "DiscoAzul · GT Racer"
+  ],
+  "sim-1": [
+    "https://www.jcl-simracing.com/5233-large_default/pack-rallye.jpg",
+    "https://www.jcl-simracing.com/en/peripheriques-en-option/620-pack-rallye.html",
+    "JCL Sim Racing · rally equipment"
+  ],
+  "sim-2": [
+    "https://shop.uncrate.com/cdn/shop/files/f1-simulator-10_720.jpg?v=1773072786",
+    "https://shop.uncrate.com/products/cool-performance-formula-pro-f1-simulator",
+    "Uncrate · Formula Pro"
+  ],
+  "sim-3": [
+    "https://www.simracingworld.ch/cdn/shop/files/QubicSystem_QS-S25_front_side_with_accessories.jpg?v=1719588228&width=1280",
+    "https://www.simracingworld.ch/products/qubic-system-qs-s25-simracing-motion-cockpit",
+    "SimRacingWorld · Qubic motion cockpit"
+  ],
+  "simlab-2": [
+    "https://www.brk-regensburg.de/fileadmin/_processed_/a/e/csm_sim1_e4e670b147.jpg",
+    "https://www.brk-regensburg.de/bildung/schul-und-simulationszentrum/simulationszentrum.html",
+    "BRK Regensburg · emergency simulation"
+  ],
+  "simlab-3": [
+    "https://simulation.snubh.org/cmm/file/previewImage.do?encryptedFileId=97d35944f25418cd57abf72ec721b2c19fa30633620756b1078c97f8f0e43f35e16be0aaf4428444389411",
+    "https://simulation.snubh.org/main/viewMain.do",
+    "SNUBH SMART Simulation Center · training room"
+  ],
+  "boat-1": [
+    "https://boatsales.pxcrush.net/boatsales/boat/dealer/5a63eacfa9061ccd8299bacb7e2b674f.jpg?pxc_bgtype=self&pxc_method=fitfill&pxc_size=720%2C480",
+    "https://www.boatsales.com.au/boats/sea-ray/230-bowrider/family-usage/between-2m-18m-length-in-meters/",
+    "boatsales · Sea Ray bowrider"
+  ],
+  "boat-2": [
+    "https://images.boatsgroup.com/resize/1/69/98/2018-parker-voyageur-850-power-10306998-20260829155449416-2.jpg?exact=&format=webp&ratio=default&t=1788044991000&w=702",
+    "https://www.boatsandoutboards.co.uk/boat/2018-parker-85o-voyager-10306998/",
+    "Boats and Outboards · Parker Voyager cabin"
+  ],
+  "safari-1": [
+    "https://canadarail.ca/wp-content/uploads/2020/11/Rocky-Mountaineer-Experience-uai-1056x792.jpg",
+    "https://canadarail.ca/rocky-mountaineer-goldleaf/",
+    "Canada Rail Vacations · GoldLeaf"
+  ],
+  "retreatweek-0": [
+    "https://www.marriott.com/content/dam/marriott-homepage/hvmi/Telluride.jpeg",
+    "https://www.marriott.com/default.mi",
+    "Marriott · mountain retreat example"
+  ],
+  "retreatweek-1": [
+    "https://cloudfront.wheretostay.com/prop_photos/0/449/700x0/Limin-Drone-Other-14_1200.jpg?fit=contain&width=700",
+    "https://www.wheretostay.com/anguilla/limin-da-coconut/pid-449",
+    "WhereToStay · coastal villa"
+  ],
+  "clinicgift-0": [
+    "https://cdn.rileychildrens.org/content/_850x450_crop_center-center_none/jacksonwebmain.jpg",
+    "https://www.rileychildrens.org/connections/occupational-therapists-give-patients-and-parents-a-boost",
+    "Riley Children's Health · accessible rehabilitation equipment"
+  ],
+  "clinicgift-1": [
+    "https://architizer-prod.imgix.net/media/mediadata/uploads/153065489618775f221aa-ad9a-4154-8a82-2377f18291fd.jpg?auto=format%2Ccompress&cs=strip&q=60&w=1680",
+    "https://architizer.com/projects/shirley-ryan-abilitylab/",
+    "Architizer · rehabilitation space example"
+  ],
+  "clinicgift-2": [
+    "https://sghimages.shobserver.com/img/catch/2025/09/30/33b1c595-6d8d-4166-b898-d093ef7355fa.jpg",
+    "https://www.jfdaily.com/sgh/detail?id=1648273",
+    "Shanghai Observer · community diagnostic equipment"
+  ],
+  "clinicgift-3": [
+    "https://www.kumamoto-hsu.ac.jp/academics/images/medical-feature-img02.jpg",
+    "https://www.kumamoto-hsu.ac.jp/academics/medicaltechnology/",
+    "Kumamoto Health Science University · laboratory example"
   ]
 };
