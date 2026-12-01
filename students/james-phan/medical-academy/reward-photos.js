@@ -219,5 +219,95 @@ export const rewardPhotos={
     "https://commons.wikimedia.org/wiki/Special:FilePath/Home_Theater.jpg?width=640",
     "https://commons.wikimedia.org/wiki/File:Home_Theater.jpg",
     "Georgefromistanbul · example photograph; licence on source page"
+  ],
+  "cruise-0": [
+    "https://ifdm.design/wp-content/uploads/slider341/iconic-suite-celebrity-edge-01.jpg",
+    "https://ifdm.design/2021/01/28/cruising-revolution/",
+    "IFDM · Celebrity Edge Iconic Suite"
+  ],
+  "cruise-1": [
+    "https://www.ncl.com/adobe/dynamicmedia/deliver/dm-aid--caab9ec0-d572-48fb-b623-a92bae463e44/ncl-gem-cruise-haven-gardenvilla.jpg?preferwebp=true&quality=100",
+    "https://www.ncl.com/staterooms/the-haven",
+    "Norwegian Cruise Line · Garden Villa"
+  ],
+  "cruise-2": [
+    "https://thepointsguy.global.ssl.fastly.net/us/originals/2022/06/2022630_Disney-Wish-Tower-Suite_SHull_10.jpg?width=1920",
+    "https://thepointsguy.com/cruise/disney-wish-concierge-suite/",
+    "The Points Guy · Disney Wish Tower Suite"
+  ],
+  "cruise-3": [
+    "https://www.croisiere-club.com/images/blobid1668507469025.jpg",
+    "https://www.croisiere-club.com/navire-croisiere/royal-caribbean_icon-of-the-seas-450.html",
+    "Croisière Club · Ultimate Family Townhouse reference"
+  ],
+  "studio-0": [
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Recording_studio.jpg?width=640",
+    "https://commons.wikimedia.org/wiki/File:Recording_studio.jpg",
+    "Illustrative example · author and licence on Wikimedia source page"
+  ],
+  "studio-1": [
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Recording-studio_control-room.jpg?width=640",
+    "https://commons.wikimedia.org/wiki/File:Recording-studio_control-room.jpg",
+    "Illustrative example · author and licence on Wikimedia source page"
+  ],
+  "studio-2": [
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Equipment_in_a_recording_studio.jpg?width=640",
+    "https://commons.wikimedia.org/wiki/File:Equipment_in_a_recording_studio.jpg",
+    "Illustrative example · author and licence on Wikimedia source page"
+  ],
+  "studio-3": [
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Audio_Sound_Arts_Studio_Control_Room.jpg?width=640",
+    "https://commons.wikimedia.org/wiki/File:Audio_Sound_Arts_Studio_Control_Room.jpg",
+    "Illustrative example · author and licence on Wikimedia source page"
+  ],
+  "kitchen-0": [
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Interior_Kitchen.jpg?width=640",
+    "https://commons.wikimedia.org/wiki/File:Interior_Kitchen.jpg",
+    "Illustrative example · author and licence on Wikimedia source page"
+  ],
+  "kitchen-1": [
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Modern_Kitchen.jpg?width=640",
+    "https://commons.wikimedia.org/wiki/File:Modern_Kitchen.jpg",
+    "Illustrative example · author and licence on Wikimedia source page"
+  ],
+  "kitchen-2": [
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Modern_luxury_living_room_with_kitchen_interior.jpg?width=640",
+    "https://commons.wikimedia.org/wiki/File:Modern_luxury_living_room_with_kitchen_interior.jpg",
+    "Illustrative example · author and licence on Wikimedia source page"
+  ],
+  "kitchen-3": [
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Exclusive_Kitchen_Design.jpg?width=640",
+    "https://commons.wikimedia.org/wiki/File:Exclusive_Kitchen_Design.jpg",
+    "Illustrative example · author and licence on Wikimedia source page"
+  ],
+  "gym-0": [
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Strength_training_and_fitness_workout_in_a_home_gym_setting_with_dumbbells_and_exercise_gear.jpg?width=640",
+    "https://commons.wikimedia.org/wiki/File:Strength_training_and_fitness_workout_in_a_home_gym_setting_with_dumbbells_and_exercise_gear.jpg",
+    "Illustrative example · author and licence on Wikimedia source page"
+  ],
+  "gym-1": [
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Super_Home_Gym_.jpg?width=640",
+    "https://commons.wikimedia.org/wiki/File:Super_Home_Gym_.jpg",
+    "Illustrative example · author and licence on Wikimedia source page"
+  ],
+  "gym-2": [
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Workout_equipment_arranged_on_the_floor_in_a_gym_area.jpg?width=640",
+    "https://commons.wikimedia.org/wiki/File:Workout_equipment_arranged_on_the_floor_in_a_gym_area.jpg",
+    "Illustrative example · author and licence on Wikimedia source page"
+  ],
+  "gym-3": [
+    "https://commons.wikimedia.org/wiki/Special:FilePath/This_gym_room_showcases_various_workout_machines.jpg?width=640",
+    "https://commons.wikimedia.org/wiki/File:This_gym_room_showcases_various_workout_machines.jpg",
+    "Illustrative example · author and licence on Wikimedia source page"
+  ],
+  "simlab-0": [
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Simulation_lab.jpg?width=640",
+    "https://commons.wikimedia.org/wiki/File:Simulation_lab.jpg",
+    "Illustrative example · author and licence on Wikimedia source page"
+  ],
+  "outdoorliving-0": [
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Garden_Pavilion_to_the_south_east_of_the_Usher_Gallery%2C_Temple_Gardens%2C_Lincoln%2C_July_2026.jpg?width=640",
+    "https://commons.wikimedia.org/wiki/File:Garden_Pavilion_to_the_south_east_of_the_Usher_Gallery%2C_Temple_Gardens%2C_Lincoln%2C_July_2026.jpg",
+    "Illustrative example · author and licence on Wikimedia source page"
   ]
 };
