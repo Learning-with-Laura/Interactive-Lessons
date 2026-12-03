@@ -114,7 +114,7 @@ function allRewards(){return [...previousRewards,...Object.values(data?.answers?
 function inventory(){let a=allRewards(),gear=a.filter(x=>x.kind==="avatar").at(-1),pet=a.filter(x=>x.kind==="pet").at(-1);return {a,gear,pet}}
 function updateInventory(){if(teacher)return;let {a,gear,pet}=inventory(),p=$("inventory");p.hidden=!a.length;p.textContent="🎒 Collection: "+a.length+" unlock"+(a.length===1?"":"s")+(gear?" · "+gear.icon+" "+gear.name:"")+(pet?" · "+pet.icon+" "+pet.name:"")}
 async function loadRewardHistory(id){try{let snap=await getDocs(collection(db,...root,"responses"));if(cfg?.id!==id)return;previousRewards=snap.docs.filter(d=>d.id!==id).flatMap(d=>Object.values(d.data().answers?.rewards||{})).sort((a,b)=>(a.time||0)-(b.time||0));rewardHistoryLoaded=true;updateInventory()}catch(e){rewardHistoryLoaded=true}}
-const assessmentBreakEvery=20;
+const assessmentBreakEvery=10;
 function assessmentMilestone(response,score){if(cfg?.mode!=="assess"||!response)return null;const done=Math.max(0,Math.min(Number(response.page)||0,cfg.words.length)),at=Math.floor(done/assessmentBreakEvery)*assessmentBreakEvery;if(!at)return null;const key="check-"+at,rewards=response.answers?.rewards||{},dismissed=score?.dismissedRewards||{};if(rewards[key]||dismissed[key])return null;
 // A manual break already taken after the milestone counts as that milestone.
 const reached=response.answers?.events?.["q"+(at-1)]?.time;
