@@ -74,7 +74,7 @@ progress{accent-color:#598c83}button.primary{background:#426f77;border-color:#42
 <script type="module">
 import {auth,db,isTeacher,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,onAuthStateChanged,signOut,doc,getDoc,setDoc,onSnapshot} from '../shared/firebase.js';
 import {modules,mocks,diagnosticNotes} from './content.js';
-import {createReadiness} from './readiness-v5.js';
+import {createReadiness} from './readiness-v6.js';
 mocks.forEach((m,i)=>{m.title='Mock Test '+(i+1);m.learn=m.learn.replace(/exam/gi,'test')});
 import {overview,moduleFeedback,loadReviewedMarks} from './feedback.js';
 import {questions as diagnosticQuestions} from '../chemistry-unit4-diagnostic/questions.js';
