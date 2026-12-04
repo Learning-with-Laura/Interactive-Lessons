@@ -21,3 +21,9 @@ Status: NOT DEPLOYED. Do not use this document as evidence that student authenti
 
 ## Next prerequisite
 Retrieve the existing Firebase web app configuration (non-secret API key/project ID/app ID), current Firestore rules and collection structure; inspect current deployment before modifying any authentication or student records.
+
+## Lesson opening notifications
+- Every authenticated student lesson must call the shared `lesson-open-events.js` module once when its authenticated student session opens (also reset the observer on sign-out).
+- Assign an opaque lesson code and add the authorized UID/lesson combination to private, server-enforced Firestore rules and the instructor-owned email monitor. Never publish the private code-to-student roster.
+- The logger is best-effort and must never prevent sign-in, teacher preview, response saving, or lesson use. Do not record unauthenticated visits, teacher activity, answers, IP addresses, or other unnecessary information.
+- Verify authorized, wrong-account, unauthenticated and teacher sessions, and confirm email deduplication before declaring notifications enabled.
