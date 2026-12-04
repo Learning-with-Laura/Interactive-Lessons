@@ -56,7 +56,7 @@ status.textContent="Signing in…";
 try{const result=await signInWithEmailAndPassword(auth,email,pass);if(result.user.uid!==expectedUid){await auth.signOut();throw Error("This is not Paul's account.")}}
 catch(e){status.textContent="Sign-in failed: "+e.message+" Check the exact Firebase account email and password."}
 };
-onAuthStateChanged(auth,user=>{
+onAuthStateChanged(auth,user=>{void import('/Interactive-Lessons/shared/lesson-open-events.js').then(m=>m.noteLessonOpening(user,'l09')).catch(()=>{});
 if(!user||user.uid!==expectedUid){login.style.display="block";lesson.style.display="none";return}
 login.style.display="none";lesson.style.display="block";cloud.textContent="Loading saved work…";
 onSnapshot(response,snap=>{if(!remoteReady){remoteReady=true;if(snap.exists()){const data=snap.data();if(data.answers&&typeof data.answers==="object"){Object.assign(answers,data.answers)}if(Number.isInteger(data.page)){page=Math.min(59,Math.max(0,data.page))}render()}cloud.textContent="☁️ Connected. Answers save automatically."}},e=>{cloud.textContent="⚠️ Cloud access blocked: "+e.message});

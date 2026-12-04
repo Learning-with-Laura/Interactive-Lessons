@@ -276,7 +276,7 @@ $('connectBella').onclick=()=>{
  if(value!==verifiedBellaUid){$('connection').textContent='This UID does not match Bella’s verified account.';return}
  bellaUid=verifiedBellaUid;localStorage.setItem('bella-burke-verified-uid',bellaUid);connectTeacherLive()
 };
-onAuthStateChanged(auth,u=>{
+onAuthStateChanged(auth,u=>{void import('/Interactive-Lessons/shared/lesson-open-events.js').then(m=>m.noteLessonOpening(u,'l12')).catch(()=>{});
  if(unsub){unsub();unsub=null}
  user=u;teacher=!!u&&u.email?.toLowerCase()===teacherEmail&&u.providerData.some(p=>p.providerId==='google.com'&&p.email?.toLowerCase()===teacherEmail);
  $('login').classList.toggle('hide',!!u);$('app').classList.toggle('hide',!u);
