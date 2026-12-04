@@ -89,7 +89,7 @@ document.getElementById('teacherSignIn').onclick=async()=>{
 function safe(t){return String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
 function csvDownload(){if(!lastData)return;const s=lastData.state||{};const rows=[['Section','Question','Response'],...Object.entries(s.answers||{}).map(([k,v])=>['Answer',k,v]),...Object.entries(s.sort||{}).map(([k,v])=>['Sorting',typeof extra!=='undefined'&&extra[k]?extra[k][0]:k,v]),...Object.entries(s.notes||{}).map(([k,v])=>['Writing',Number(k)+1,v])];const csv=rows.map(row=>row.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Olivia-Merritt-Ecosystems-Responses.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 document.getElementById('teacherExport').onclick=csvDownload;
-onAuthStateChanged(auth,async user=>{
+onAuthStateChanged(auth,async user=>{void import('/Interactive-Lessons/shared/lesson-open-events.js').then(m=>m.noteLessonOpening(user,'l23')).catch(()=>{});
  ready=false;lesson.hidden=true;if(unsubscribe){unsubscribe();unsubscribe=null}
  if(teacherMode||user?.email?.toLowerCase()==='laurademe6@gmail.com'){gate.hidden=true;teacher.hidden=false;
   if(!user||user.email?.toLowerCase()!=='laurademe6@gmail.com'){document.getElementById('teacherMessage').textContent='Sign in using Laura’s Google account.';return}
