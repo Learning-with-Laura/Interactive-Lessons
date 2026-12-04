@@ -4,7 +4,7 @@ Status: NOT DEPLOYED. Do not use this document as evidence that student authenti
 
 ## Required design
 - Teacher signs in through Google; verify teacher UID or custom claim in Firestore security rules, not just in JavaScript.
-- Student has a unique internal Firebase Auth UID, public-facing username such as DanielS, and a teacher-visible display name.
+- Student has a unique internal Firebase Auth UID, public-facing username such as an assigned random account code, and a private teacher-visible display name.
 - Do not assume anonymous Auth records belong to students. Never relabel an existing UID without confirming ownership.
 - Do not store student passwords in Firestore, GitHub or browser local storage.
 - First-time student account claiming requires a single-use invitation provisioned by the teacher and verified by a trusted backend. A username alone must not allow registration.
@@ -15,9 +15,9 @@ Status: NOT DEPLOYED. Do not use this document as evidence that student authenti
 - Verify with Firebase emulator tests: unauthorized registration, student-to-student reads, student edits to lesson content, teacher edits, response save/reload, concurrent edits and export.
 - Teacher roster must be authenticated, not a public HTML directory.
 
-## Current known lessons (no account mapping verified)
-- Daniel Song / DanielS / daniel-halloween-homework-escape / preview only
-- Jordan Ha / JordanH / jordan-ib-success / existing GitHub lesson, auth and saving not verified
+## Privacy requirements
+- Keep the roster and account mappings in restricted storage. Do not publish student names, contact details, profile images, or identifying account mappings in repository files.
+- Do not use public GitHub Pages as an access-control boundary. Require server-enforced authorization for protected content.
 
 ## Next prerequisite
 Retrieve the existing Firebase web app configuration (non-secret API key/project ID/app ID), current Firestore rules and collection structure; inspect current deployment before modifying any authentication or student records.
