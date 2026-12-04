@@ -135,7 +135,7 @@ document.getElementById('studentSignIn').addEventListener('click',async()=>{
  try{const credential=await signInWithEmailAndPassword(auth,'everetto@students.learningwithlaura.invalid',pass);if(credential.user.uid!==uid){await auth.signOut();throw Error('This account is not Everett’s account.')}msg.textContent='Signed in.'}
  catch(e){msg.textContent='Sign-in failed. Check the password and try again.'}
 });
-onAuthStateChanged(auth,user=>{const teacher=isTeacherUser(user);if(teacher){enterTeacher(user);return}const ok=user?.uid===uid;document.getElementById('loginGate').style.display=ok?'none':'block';document.getElementById('lessonMain').style.display=ok?'block':'none';document.getElementById('teacherPanel').style.display='none'});
+onAuthStateChanged(auth,user=>{void import('/Interactive-Lessons/shared/lesson-open-events.js').then(m=>m.noteLessonOpening(user,'l15')).catch(()=>{});const teacher=isTeacherUser(user);if(teacher){enterTeacher(user);return}const ok=user?.uid===uid;document.getElementById('loginGate').style.display=ok?'none':'block';document.getElementById('lessonMain').style.display=ok?'block':'none';document.getElementById('teacherPanel').style.display='none'});
 window.startEverettAttempt=()=>{attempt=Date.now();firstAnswerOfAttempt=true};
 window.recordEverettAnswer=async(answer)=>{
  if(auth.currentUser?.uid!==uid)return;
