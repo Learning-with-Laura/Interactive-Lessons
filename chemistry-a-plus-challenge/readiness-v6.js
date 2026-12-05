@@ -68,7 +68,7 @@ export function createReadiness(ctx){
  const state=()=>preview?demoState:ctx.state();
  const data=()=>state().strength||(state().strength={plan:{},responses:{},candy:{}});
  const persist=()=>{if(!preview)save()};
- const evidence=i=>{let total=0,done=0,retries=0,hints=0;for(const m of blocks[i].mods)modules[m].qs.forEach((q,j)=>{let a=state().items?.[m+'-'+j]||{};total++;if(reviewed(q,a))done++;if((a.attempts||[]).some(v=>v.correct===false))retries++;if(Number(a.hints)>0)hints++});return {total,done,retries,hints}};
+ const evidence=i=>{let total=0,done=0,retries=0,hints=0;for(const m of blocks[i].mods)modules[m].qs.forEach((q,j)=>{let a=state().items?.[m+'-'+j]||{};total++;if(reviewed(q,a))done++;if((a.attempts||[]).some(v=>v.correct===false&&!(q.type==='num'&&score(q,v))))retries++;if(Number(a.hints)>0)hints++});return {total,done,retries,hints}};
  const count=i=>{const p=state().strength?.plan?.[i];if(Number.isInteger(p)&&p>=1&&p<=5)return p;const b=blocks[i],e=evidence(i);if(e.done!==e.total)return b.base;const floor=[1,3,1,1,2,1,3,2,3][i];return Math.max(floor,Math.min(5,b.base+(e.retries+e.hints>=3?1:e.retries+e.hints===0?-1:0)))};
  const answer=(i,j)=>state().strength?.responses?.[i+'-'+j]||{answer:'',unit:'',work:'',check:[],review:[],attempts:[]};
  const completed=i=>Array.from({length:count(i)},(_,j)=>answer(i,j).done===true).filter(Boolean).length;
