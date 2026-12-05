@@ -3,7 +3,7 @@
 const sessions = new Map();
 const root = 'projects/live-learning-with-laura/databases/(default)/documents/';
 const endpoint = 'https://firestore.googleapis.com/v1/' + root.slice(0,-1) + ':commit';
-const IDLE = 15 * 60 * 1000;
+const IDLE = 10 * 60 * 1000;
 const INTERVAL = 60 * 1000;
 async function write(user, write) {
   try {
