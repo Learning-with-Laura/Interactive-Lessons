@@ -336,9 +336,10 @@ const raw={
       "Toronto Zoo entrance.jpg"
     ],
     [
-      "Science museum adventure",
+      "Royal Ontario Museum family adventure",
       3500,
-      "Ontario Science Centre.jpg"
+      "The Dino Room (2372641228).jpg",
+      "Benson Kua · CC BY-SA 2.0"
     ]
   ],
   "outdoors": [

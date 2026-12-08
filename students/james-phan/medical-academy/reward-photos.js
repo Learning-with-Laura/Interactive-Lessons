@@ -1,4 +1,4 @@
-// Reward reference photographs. Product photos are illustrative, not actual purchases. Source pages retain credits and licence information.
+// Reward reference photographs. Source pages retain credit and licence information.
 export const rewardPhotos={
   "scrubs-0": [
     "https://www.wearfigs.com/i/shopify/s/files/1/0139/8942/files/2025_Q4_10_CARRIBEAN_BLUE_LEON_TERRANCE_024.jpg?v=1775670704&width=640",
@@ -459,5 +459,10 @@ export const rewardPhotos={
     "https://photo.centerparcs.com/0.New-BI-2023/Visuals-LPimmersive/1200x900-MVdesktop/1200x900TF1724901.jpg",
     "https://www.centerparcs.eu/in-en/luxury-getaways_sck",
     "Center Parcs · multigenerational family retreat"
+  ],
+  "local-3": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/The_Dino_Room_%282372641228%29.jpg/960px-The_Dino_Room_%282372641228%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Dino_Room_(2372641228).jpg",
+    "Benson Kua · CC BY-SA 2.0 · ROM dinosaur gallery (2008)"
   ]
 };

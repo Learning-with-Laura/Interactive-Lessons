@@ -1,4 +1,4 @@
-// Shared reward reference images; prices and item IDs are unchanged.
+// Reward reference photographs. Source pages retain credit and licence information.
 export const rewardPhotos={
   "scrubs-0": [
     "https://www.wearfigs.com/i/shopify/s/files/1/0139/8942/files/2025_Q4_10_CARRIBEAN_BLUE_LEON_TERRANCE_024.jpg?v=1775670704&width=640",
@@ -466,8 +466,8 @@ export const rewardPhotos={
     "Adam Bishop · CC BY-SA 3.0"
   ],
   "local-3": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/DSC00043_-_Ontario_Science_Centre_(36405896753).jpg/330px-DSC00043_-_Ontario_Science_Centre_(36405896753).jpg",
-    "https://commons.wikimedia.org/wiki/File:DSC00043_-_Ontario_Science_Centre_(36405896753).jpg",
-    "Dennis G. Jarvis · CC BY-SA 2.0 · historical reference photo"
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/The_Dino_Room_%282372641228%29.jpg/960px-The_Dino_Room_%282372641228%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Dino_Room_(2372641228).jpg",
+    "Benson Kua · CC BY-SA 2.0 · ROM dinosaur gallery (2008)"
   ]
 };
