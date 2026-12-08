@@ -97,3 +97,18 @@ rules.unshift(["dna",/\bdna\b|chromosom|gene expression|genetic|inheritance|rece
 rules.push(["blood",/anaemia|anemia|ferritin|iron stores|sickle cell/],["vessels",/high blood pressure|hypertension|arterial pressure/],["lungs",/pneumonia|cystic fibrosis|sleep apnoea|sleep apnea/],["digest",/coeliac|celiac|appendicitis|reflux disease/],["urinary",/kidney stones|urinary tract infection/],["skin",/acne|psoriasis/],["immune",/allerg|rheumatoid|autoimmune/],["joint",/scoliosis|sprain|rehabilitation|muscle adaptation/],["research",/biodiversity|evidence supporting|observations or data|screening accuracy|reproducib|randomized|randomised/],["growth",/repeated or changing trend|finding a quantity/]);
 const caseVisualKeys={blood:"blood",bloodfield:"blood",bp:"vessels",pulse:"pulse",lung:"lungs",spiro:"airway",kidney:"urinary",reflex:"reflex",mri:"imaging",ultrasound:"imaging",knee:"joint",ortho:"joint",skin:"skin",immune:"immune",bacteria:"microbes",ear:"ear",eye:"eye",digestDiagram:"digest",jointDiagram:"joint"};
 export function caseTeachingVisual(m,q,variant=0){const c=m?.c;if(!c||!c.phase)return "";const p=String(q?.prompt||"");if(q?.graph)return "";if(c.progressive){if(/opening before|before examining|interview|consent|kind.*language|next appointment|handover|team/.test(p.toLowerCase()))return teachingVisual(m,{prompt:"",clue:""},variant,"clinical");return ""}const title=String(c.title||"").split(" · ")[0];const specific=visualTopic(m,{prompt:title})||caseVisualKeys[c.visual];if(!specific)return "";return teachingVisual(m,q,variant,specific)}
+
+/* Systemic circulation: one continuous pathway through body tissues, not pulmonary circulation. */
+scenes.systemic = () =>
+ R(132,9,176,53,"#e8eef2",10)+T(220,24,"HEART",13)+
+ R(142,31,76,23,"#d6e7f7",5)+T(180,46,"Right atrium",10)+
+ R(222,31,76,23,"#f7d8da",5)+T(260,46,"Left ventricle",10)+
+ P("M260 62V76H363V127","none",red,7)+A(363,99,363,126,red)+
+ P("M77 127V76H180V62","none",blue,7)+A(180,76,180,63,blue)+
+ T(333,91,"Arteries",12)+T(107,91,"Veins",12)+
+ R(52,128,336,46,"#e8f1e5",10)+
+ P("M363 127V142H299C270 142 265 158 240 158S210 142 185 142S148 158 125 158H77V127","none","#976b9c",5)+
+ P("M299 142Q270 165 240 142T185 158T125 142","none",purple,2)+
+ A(350,142,313,142,red)+A(112,158,83,158,blue)+
+ T(220,139,"Body capillaries",11)+T(220,188,"Exchange of oxygen, nutrients and wastes with body tissues",10);
+captions.systemic="Systemic circulation: blood leaves the left ventricle through arteries, exchanges materials at body capillaries, and returns through veins to the right atrium. The separate lung circuit is not shown.";
