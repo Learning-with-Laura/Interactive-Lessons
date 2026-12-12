@@ -12,6 +12,18 @@
 .topic-copy p{font-size:13px;line-height:1.35;margin:0 0 6px;color:#34475f}
 .photo-credit{font-size:10px;color:#53657d;display:block;line-height:1.25}
 @media(max-width:760px){.topic-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:350px){.topic-gallery{grid-template-columns:1fr}}
+
+.reward-strip{background:linear-gradient(120deg,#fff,#f0f5ff);border:1px solid #d4e0f1;border-radius:15px;padding:12px;margin:12px 0 16px;box-shadow:0 4px 14px #21385b0c}
+.reward-strip-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px;font-size:14px;color:#284c79}.reward-strip-head span{font-size:12px;font-weight:750;color:#6840b0}
+.reward-track{display:grid;grid-template-columns:repeat(11,minmax(69px,1fr));gap:7px;overflow-x:auto;padding:3px 2px 8px}
+.reward-slot{text-align:center;min-width:69px;border-radius:10px;padding:4px;background:#e8edf3;border:1px solid #d6deeb;color:#667385}
+.reward-thumb{position:relative;height:60px;overflow:hidden;border-radius:7px;background:#f4f6f9}.reward-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}.reward-thumb img[hidden]{display:none}
+.reward-emoji{position:absolute;inset:0;display:grid;place-items:center;font-size:34px}.unearned .reward-thumb img,.unearned .reward-emoji{filter:grayscale(1);opacity:.48}
+.reward-lock{position:absolute;right:3px;top:3px;font-size:11px;line-height:1.3;background:#fff;border-radius:6px;padding:1px 3px}
+.reward-name{font-size:10px;font-weight:700;display:block;line-height:1.15;margin-top:5px;min-height:23px}
+.reward-slot.earned{background:#e1fbef;border:2px solid #009a73;color:#07584a;padding:3px;box-shadow:0 1px 5px #10a97933}.earned .reward-lock{background:#00846a;color:white;font-weight:bold}
+.reward-strip-note{margin:3px 0 0;font-size:11px;color:#526580}.just-earned{animation:rewardPulse 1.15s ease-in-out}@keyframes rewardPulse{0%,100%{transform:scale(1)}45%{transform:scale(1.12);box-shadow:0 0 20px #08ca9e}}
+@media(max-width:760px){.reward-track{grid-template-columns:repeat(11,74px)}.reward-thumb{height:53px}}
 </style><header><small>SPH3U • WAVES &amp; SOUND</small><h1>Sound Lab: Physics A+ Challenge</h1><p>Investigate. Calculate. Explain. Master.</p></header><main><div id="app"></div></main><script>
 "use strict";
 const topics=["Introduction to Waves","Speed of Sound","Interference","Beats","Resonance","Standing Waves","Mach Number","Doppler Effect"];
@@ -186,7 +198,26 @@ function go(v){view=v;render()}function start(){S.stage="diagnostic";S.i=0;S.sta
 function logs(s){return S.logs.filter(x=>x.stage===s)}
 function score(t){let l=logs("diagnostic").filter(x=>x.t===t);return l.length?l.filter(x=>x.correct).length/l.length:null}
 function status(){return S.stage==="diagnostic"?"Diagnostic":S.stage==="practice"?"Targeted strengthening":S.stage==="mock"?"Mock Sound Quest "+(S.mock+1):S.stage==="review"?"Review & remediation":S.stage==="done"?"Completed":"Ready to begin"}
-function unlock(id){if(!S.earned.includes(id)){S.earned.push(id);save();let r=rewards[id];setTimeout(()=>{const d=document.createElement("div");d.className="modal";d.innerHTML='<div><div class="reward">'+rewardPhoto(id)+'</div><h2>Equipment unlocked!</h2><h3>'+r[1]+'</h3><p>'+r[2]+'</p><button class="good">Add to my collection</button></div>';d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d);if(id===10){for(let k=0;k<80;k++){let c=document.createElement("i");c.className="confetti";c.style.left=(k*37%100)+"%";c.style.background=["#e7b22a","#7542cd","#12a9a0","#ee639c","#1879d0"][k%5];c.style.animationDelay=(k%10)*.055+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),2900)}}},100)}}
+
+function rewardStrip(){
+ const names=["Radio","Hearing aid","Headphones","Tuning forks","Guitar","Oscilloscope","Research jet","Ultrasound","Recording studio","Acoustic lab","A+ trophy"];
+ return '<section class="reward-strip" aria-label="Your sound technology collection"><div class="reward-strip-head"><strong>Sound technology collection</strong><span>'+S.earned.length+' / '+rewards.length+' unlocked</span></div><div class="reward-track">'+rewards.map((r,i)=>{
+  const earned=S.earned.includes(i),f=rewardFiles[i],src=f?"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f[0].replace(/ /g,"_"))+"?width=240":"";
+  return '<div class="reward-slot '+(earned?'earned':'unearned')+'" data-reward="'+i+'" aria-label="'+esc(names[i]+(earned?" — earned":" — locked"))+'"><div class="reward-thumb"><span class="reward-emoji" aria-hidden="true">'+r[0]+'</span>'+(src?'<img src="'+src+'" alt="" loading="eager" onerror="this.hidden=true">':'')+'<span class="reward-lock" aria-hidden="true">'+(earned?'✓':'🔒')+'</span></div><span class="reward-name">'+esc(names[i])+'</span></div>';
+ }).join("")+'</div><p class="reward-strip-note">Master each topic and complete your assessment challenges to bring your collection to life.</p></section>';
+}
+let pendingRewards=[],rewardShowing=false;
+function showNextReward(){
+ if(rewardShowing||!pendingRewards.length||S.stage==="mock")return;
+ const id=pendingRewards.shift(),r=rewards[id];rewardShowing=true;
+ const d=document.createElement("div");d.className="modal";d.setAttribute("role","dialog");d.setAttribute("aria-label","Equipment unlocked");
+ d.innerHTML='<div><div class="reward">'+rewardPhoto(id)+'</div><h2>Equipment unlocked!</h2><h3>'+esc(r[1])+'</h3><p>'+esc(r[2])+'</p><button class="good">Add to my collection</button></div>';
+ d.querySelector("button").onclick=()=>{d.remove();rewardShowing=false;const slot=document.querySelector('[data-reward="'+id+'"]');if(slot){slot.classList.add("just-earned");setTimeout(()=>slot.classList.remove("just-earned"),1200)}showNextReward()};
+ document.body.appendChild(d);
+ if(id===10){for(let k=0;k<80;k++){let c=document.createElement("i");c.className="confetti";c.style.left=(k*37%100)+"%";c.style.background=["#e7b22a","#7542cd","#12a9a0","#ee639c","#1879d0"][k%5];c.style.animationDelay=(k%10)*.055+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),2900)}}
+}
+function unlock(id){if(!S.earned.includes(id)){S.earned.push(id);save();pendingRewards.push(id);setTimeout(showNextReward,150)}}
+
 function plot(d){if(!d)return "";let p=(fn)=>Array.from({length:241},(_,i)=>(i?"L":"M")+(30+i*2.4).toFixed(1)+","+(100-fn(i/240)).toFixed(1)).join(" ");let g='<svg viewBox="0 0 640 210" role="img" aria-label="Mathematically plotted physics diagram"><g stroke="#d6e5f3">';for(let i=30;i<620;i+=48)g+='<line x1="'+i+'" y1="20" x2="'+i+'" y2="180"/>';g+='</g><line x1="30" y1="100" x2="610" y2="100" stroke="#72869c" stroke-dasharray="5 5"/>';
 const line=(f,c)=>'<path d="'+p(f)+'" fill="none" stroke="'+c+'" stroke-width="3"/>';
 if(d===1)g+=line(x=>55*Math.sin(x*4*Math.PI),"#1464b6")+'<text x="38" y="195" font-size="15">Displacement vs position (illustrative)</text>';
@@ -196,7 +227,7 @@ if(d===4){g+=line(x=>55*Math.sin(3*Math.PI*x),"#1464b6")+line(x=>-55*Math.sin(3*
 if(d===5){for(let i=1;i<7;i++)g+='<circle cx="'+(295+i*15)+'" cy="100" r="'+(i*24)+'" fill="none" stroke="#1464b6" stroke-width="2"/>';g+='<circle cx="400" cy="100" r="6" fill="#c33b49"/><text x="38" y="195" font-size="15">Moving source wavefronts (schematic)</text>'}
 return g+'</svg>'}
 function nav(){return '<nav><button class="secondary" onclick="go(\'main\')">Mission control</button><button class="secondary" onclick="go(\'lab\')">Interactive lab</button><button class="secondary" onclick="go(\'collection\')">Collection ('+S.earned.length+')</button><button class="secondary" onclick="go(\'report\')">Results / teacher view</button><button class="secondary" onclick="go(\'reference\')">Resources</button></nav>'}
-function render(){clearInterval(interval);const app=$("app");if(S.stage==="mock"&&S.deadline&&Date.now()>=S.deadline){finishMock(true);return}let head='<div class="flex"><span class="pill">'+status()+'</span><span class="spacer"></span><small>Saved on this browser • export to share</small></div>';
+function render(){clearInterval(interval);const app=$("app");if(S.stage==="mock"&&S.deadline&&Date.now()>=S.deadline){finishMock(true);return}let head='<div class="flex"><span class="pill">'+status()+'</span><span class="spacer"></span><small>Saved on this browser • export to share</small></div>'+rewardStrip();
 if(view!=="main"&&S.stage==="mock")view="main";
 if(view==="lab"){app.innerHTML=head+nav()+'<div class="panel"><h2>Interactive wave laboratory</h2><label>Frequency <output id="fv"></output> Hz</label><input id="f" type="range" min="100" max="1000" step="10" value="440"><label>Temperature <output id="tv"></output> °C</label><input id="temp" type="range" min="-20" max="40" value="20"><div id="wave"></div><p id="calc"></p><button onclick="tone()">Play short tone (low volume)</button><h3>Standing waves</h3><label>Harmonic <output id="nv"></output></label><input id="n" type="range" min="1" max="5" value="3"><label>Length (m) <output id="lv"></output></label><input id="len" type="range" min=".5" max="3" step=".1" value="1.2"><div id="standing"></div><p id="sc"></p><h3>Interference</h3>'+plot(2)+'<p>Use the linked interactive to predict and test different superpositions.</p><a href="'+resources[1][1]+'" target="_blank" rel="noopener">Open teacher-linked mixed-wave simulation</a></div>';["f","temp","n","len"].forEach(id=>$(id).oninput=lab);lab();return}
 if(view==="collection"){app.innerHTML=head+nav()+'<div class="panel"><h2>Sound technology collection</h2><div class="grid">'+rewards.map((r,i)=>'<div class="tile '+(S.earned.includes(i)?"":"locked")+'"><div class="reward">'+rewardPhoto(i)+'</div><strong>'+r[1]+'</strong><p>'+ (S.earned.includes(i)?r[2]:"🔒 Upcoming reward")+'</p></div>').join("")+'</div></div>';return}
