@@ -8,7 +8,7 @@ body{background:#100c29 radial-gradient(ellipse at top,#3b2877,transparent 70%) 
 #stage{display:flex;align-items:center;gap:15px;background:#211943;border:2px solid #805ad8;border-radius:15px;overflow:hidden;margin-bottom:10px;color:#fff}#scene{width:36%;aspect-ratio:3.28;background:var(--arcade) center top/100% auto}.crew{flex:1;padding:8px 12px 8px 0}.crew b{font:900 16px monospace;color:#ffda76}.crew button{float:right;background:#493385;color:white;border:1px solid #9473eb;padding:5px 10px}.shelf{display:flex;gap:6px;clear:both;padding-top:5px}.pal{display:inline-block;width:clamp(39px,5vw,62px);aspect-ratio:1;background-image:var(--arcade);background-size:854% auto;background-position:var(--x) 94%;border:2px solid #ffca55;border-radius:8px;vertical-align:middle;box-shadow:0 0 10px #ffbd4733}.locked{filter:grayscale(1) brightness(.55);border-color:#9e92cc}nav{margin:9px 0 14px;gap:6px}nav button{background:#251e49;border:1px solid #534880;color:white;border-top:4px solid var(--tone,#a788ff);padding:9px}nav button:nth-child(2){--tone:#5fe4ff}nav button:nth-child(3){--tone:#ffae50}nav button:nth-child(4){--tone:#fa74ac}nav button:nth-child(5){--tone:#63edb4}nav button.active,nav button:hover{background:#6940d8}nav span{margin-top:2px}article{padding:20px;border:2px solid #c6b6fa}h1{margin:6px 0 12px}article p:empty{display:none}.math{background:#f1efff}article:has(.steps) .math{padding:0;background:transparent;line-height:1.35}.given{background:#231948;color:white;padding:13px;border-radius:12px;font-size:clamp(22px,3vw,32px);font-weight:800}.given small{color:#c6b9ff;display:block;letter-spacing:2px;font-size:12px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:12px 0}.steps label{background:#dcf6ff;color:#07557e;padding:14px 9px;border-radius:14px;font-size:18px;font-weight:800;display:flex;align-items:center;flex-direction:column}.steps label:nth-child(2){background:#ffe8cd;color:#923b0e}.steps label:last-child{background:#def9ed;color:#095742}.steps span{font:500 15px/1.4 system-ui;color:#242541;margin:6px 0 10px;flex:1}.steps input{border:2px solid currentColor;font-weight:800;font-size:22px}#formula{font:bold 28px system-ui;padding:8px;background:#f2efff;border-radius:12px}#formula small{margin-right:15px}#formula b{color:#075a9b}#formula sup{color:#ac4304}#formula em{color:#04674c;font-style:normal}.go{background:#6035da;box-shadow:0 3px #382285}details{margin:9px 0;padding:10px 14px}#prize{background:#1b103c;color:white;border:3px solid #ffcd59;text-align:center;width:450px;padding:24px}#prize .pal{width:135px}#prize h2{color:#ffda72}#prize::backdrop{background:#0d0927ce}.collection{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.collection .pal{width:100%!important}#prize[open]{animation:rise .35s ease-out}@keyframes rise{from{transform:scale(.8);opacity:.3}}@media(max-width:700px){#scene{display:none}.crew{padding:10px}.shelf{justify-content:space-around}.crew b{font-size:13px}article{padding:12px}.steps{grid-template-columns:1fr 1fr}.steps label:last-child{grid-column:1/-1}.steps label{font-size:16px;padding:9px}.steps span{font-size:14px}#login{margin:2vh 10px}#formula small{display:block}nav button{min-width:130px}}@media(prefers-reduced-motion:reduce){#prize[open]{animation:none}}
 </style>
 <dialog id=prize></dialog><section id=login><small>LEARNING WITH LAURA　 /　 GRADE 7</small><h1>Number Studio</h1><p>Use your usual lesson username and password.</p><form id=student><label>Username<input id=un autocomplete=username required></label><label>Password<input id=pw type=password autocomplete=current-password required></label><button class=go>Student sign-in</button></form><button id=teach>Teacher sign-in with Google</button><p role=status id=err>Connecting to Firebase…</p></section><div id=appbox hidden><header><span id=sync></span><button id=logout>Sign out</button><b><i>∑</i> Number Studio</b><button onclick="report()">My results ↗</button></header>
-<main><div id=stage><div id=scene></div><div class=crew><button onclick="collection()">My Pixel Pals</button><b id=target></b><div class=shelf id=shelf></div></div></div><div class=row><small>GRADE 7　 /　 NUMBER SENSE</small><span id=count></span></div><progress id=bar></progress><nav></nav><article id=card></article><div class=row id=bottom><span id=save></span><button onclick="if(confirm('Clear all answers and progress in this browser?')){S={};go(0)}">Start over</button></div></main></div><dialog id=pop></dialog>
+<main><div id=stage><div id=scene></div><div class=crew><button onclick="collection()">My Pixel Pals</button><b id=target></b><div class=shelf id=shelf></div></div></div><div class=row><small>GRADE 7　 /　 NUMBER SENSE</small><span id=count></span></div><progress id=bar></progress><nav></nav><article id=card></article><div class=row id=bottom><span id=save></span><button onclick="if(confirm('Clear all answers and progress in this browser?')){S={};idx=0;intro(0);persist()}">Start over</button></div></main></div><dialog id=pop></dialog>
 <script>const units=['Number theory','Squares & square roots','Multiples & factors','Integers','Decimals'],Q=[]
 let u=0,p=6,n=0,tip='',task=''
 function group(t,h){task=t;tip=h}
@@ -124,6 +124,47 @@ steps('16.39 − 6.2 × 0.7|4.2 + (5 × 1.6)|67.5 ÷ 0.05 ÷ 0.2|53.9 − 12.8 �
 group('Find the average','Add the numbers and divide by how many there are.')
 batch('Mean of 8.4, 3.7, 6.38|Mean of 4.27, 13.28, 9.15, 5.62|Mean of 4.91, 1.35, 6.5, 3.7, 5.49',[6.16,8.08,4.39])
 </script><script>
+const lessons=[
+['Read the little number','Write repeated multiplication as a power.','Compare powers and put them in order.','Use powers of 10 to show place value.','3 × 3 × 3 × 3 = 3⁴ = 81','The base is 3. The exponent is 4 because you see four 3s. The value is 81.','Try the calculator. Press 3, then xʸ, then 4, then =.'],
+['From side length to area and back','Find squares and square roots.','Break numbers into prime factors using a factor tree.','Locate square roots between whole numbers.','8² = 64　•　√64 = 8','A square with 8 tiles along each side holds 64 tiles. If you know there are 64 tiles, the square root tells you the side length.','Try 64, then √x.'],
+['Groups and patterns','Tell factors and multiples apart.','Find the greatest common factor (GCF) to make equal groups.','Find the least common multiple (LCM) to match repeating schedules.','6, 12, 18, 24　•　8, 16, 24','Two lights flash together. One flashes every 6 seconds and the other every 8. Their first shared positive multiple is 24. They flash together again after 24 seconds.','For factors, ask what divides evenly. For multiples, skip-count.'],
+['Move above and below zero','Identify integers, opposites and their order.','Add and subtract on a number line.','Multiply and divide signed numbers and choose which operation comes first.','−4 + 7 = 3','Start at −4°C. A rise of 4 degrees brings you to zero. Another 3 degrees brings you to 3°C.','Use the minus key before a number to enter a negative.'],
+['Make every decimal place count','Compare decimals and scale them by powers of 10.','Add, subtract, multiply and divide decimals.','Solve money problems and calculate averages.','3 × $2.45 = $7.35','Three snacks cost $2.45 each. Three lots of $2 make $6. Three lots of 45¢ make $1.35. Add them to get $7.35.','Estimate first. Three snacks at about $2.50 each should cost about $7.50.']]
+function intro(j,resume){
+let a=lessons[j],first=Q.findIndex(x=>x.u===j),next=Q.findIndex((x,i)=>x.u===j&&!S[i]?.done)
+let start=Number.isInteger(resume)&&Q[resume]?.u===j?resume:next<0?first:next
+tabs();shelfUpdate()
+Array.from(document.querySelectorAll('nav button')).forEach((b,k)=>b.classList.toggle('active',k===j))
+card.innerHTML='<div class="row"><small>UNIT '+(j+1)+' / '+units[j].toUpperCase()+' · '+Q.filter(x=>x.u===j).length+' QUESTIONS</small>'+calcBtn+'</div><div class="welcome">'+portrait([5,2,4,1,3][j])+'<h1>'+a[0]+'</h1></div><h3>What you’ll learn</h3><div class="goals">'+a.slice(1,4).map((t,i)=>'<div><b>0'+(i+1)+'</b>'+t+'</div>').join('')+'</div><div class="example"><small>WORKED EXAMPLE</small><strong>'+a[4]+'</strong>'+a[5]+'</div><footer><small>'+a[6]+'</small><button class="go" onclick="go('+start+')">'+(start===first?'Start unit':'Continue at question '+Q[start].n)+' →</button></footer>'
+scrollTo(0,0)}
+function advance(){let j=Q[idx+1].u;if(j===Q[idx].u)go(idx+1);else intro(j,idx+1)}
+const calcBtn='<button class="calcBtn" onclick="toggleCalc()">Calculator</button>'
+function calculate(str){
+let s=str.replaceAll('×','*').replaceAll('÷','/').replaceAll('−','-').replaceAll(' ','')
+let i=0
+function atom(){
+if(s[i]==='('){i++;let n=sum();if(s[i++]!==')')throw Error();return n}
+let m=s.slice(i).match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);if(!m)throw Error();i+=m[0].length;return Number(m[0])}
+function unary(){if(s[i]==='-'){i++;return -unary()}let n=atom();if(s[i]==='^'){i++;return n**unary()}return n}
+function term(){let n=unary();while(['*','/'].includes(s[i])){let op=s[i++],b=unary();if(op==='/'&&b===0)throw Error('Cannot divide by zero');n=op==='*'?n*b:n/b}return n}
+function sum(){let n=term();while(['+','-'].includes(s[i])){let op=s[i++],b=term();n+=op==='+'?b:-b}return n}
+let result=sum();if(i!==s.length||!Number.isFinite(result))throw Error();return result}
+function toggleCalc(){if(calc.open)calc.close();else{calc.show();screenMath.focus()}}
+let evaluated=false
+function press(key){
+let s=screenMath.value;trail.textContent=''
+if(key==='±'){screenMath.value=s?'−('+s+')':'−'}else if(key==='C')screenMath.value=''
+else if(key==='⌫')screenMath.value=s.slice(0,-1)
+else if(['=','√x','x²'].includes(key)){
+try{let v=calculate(s);if(key==='√x'&&v<0)throw Error('Use a non-negative number')
+let r=key==='√x'?Math.sqrt(v):key==='x²'?v*v:v
+if(!Number.isFinite(r))throw Error()
+trail.textContent=(key==='√x'?'√('+s+')':key==='x²'?'('+s+')²':s)+' ='
+screenMath.value=String(+r.toPrecision(14));evaluated=true;return
+}catch(e){trail.textContent=e.message||'Check the calculation';return}}
+else screenMath.value=(evaluated&&/^[0-9.(]$/.test(key)?'':s)+(key==='xʸ'?'^':key)
+evaluated=false}
+
 const friends=['Pip','Blaze','Flint','Sprout','Byte','Maple']
 function portrait(j,locked=false){return '<span role="img" aria-label="'+friends[j]+(locked?' locked':'')+'" class="pal '+(locked?'locked':'')+'" style="--x:'+((142+196*j-98)/1476*100)+'%"></span>'}
 function shelfUpdate(){
@@ -171,7 +212,7 @@ let S={},idx=0
 const state=()=>S[idx]??={v:[],tries:0},fields=()=>[...document.querySelectorAll('.math input,.math select')]
 let saveNow=()=>{};function persist(){saveNow()}
 function stats(){let total=Q.filter((x,i)=>S[i]?.done).length;bar.max=Q.length;bar.value=total;count.textContent=total+' / '+Q.length+' correct';return units.map((t,j)=>{let a=Q.filter(x=>x.u===j),c=Q.filter((x,i)=>x.u===j&&S[i]?.done).length;return [t,c,a.length]})}
-function tabs(){document.querySelector('nav').innerHTML=stats().map(([t,c,m],j)=>'<button class="'+(Q[idx].u===j?'active':'')+'" onclick="go(Q.findIndex(x=>x.u==='+j+'))">'+(j+1)+'. '+t+'<span>'+c+' of '+m+' correct</span></button>').join('')}
+function tabs(){document.querySelector('nav').innerHTML=stats().map(([t,c,m],j)=>'<button class="'+(Q[idx].u===j?'active':'')+'" onclick="intro('+j+')">'+(j+1)+'. '+t+'<span>'+c+' of '+m+' correct</span></button>').join('')}
 function go(i){
 idx=i;S.last=i;let x=Q[i],s=state(),k=0;tabs();shelfUpdate()
 let guide=x.task.includes('operation')?'Choose the left or right operation, then enter its result and the final answer.':x.u===0&&[23,24].includes(x.n)?'Type powers with ^ and separate them with commas.':x.u===0&&x.n>=25?'Use ^ for exponents, x for multiplication and + between terms.':x.u===1&&x.n>=19&&x.n<=24?'Use x between factors and ^ for exponents. Carry a single prime down the straight branch.':x.u===2&&x.n<=2?'Separate numbers with commas, from smallest to largest. Include positive multiples up to 100 only.':x.u===2?'Enter divisors on the left. Use x between factors in the multiplication sentence.':x.u===3&&x.n===1?'Write N for each non-integer. For integers, enter the opposite.':x.u===3&&x.n>=15&&x.n<=18?'Enter numbers only, separated by commas.':''
@@ -179,7 +220,7 @@ let html=i<7?'':x.body.replaceAll('_',()=>{let a=x.a[k++],opts=a==='L'||a==='R'?
 let label=' aria-label="Answer '+k+'"'
 return opts?'<select'+label+'><option value="">Choose</option>'+opts.map(v=>'<option value="'+v+'">'+({L:'Left',R:'Right',T:'True',F:'False'}[v]||v)+'</option>').join('')+'</select>':'<input autocomplete=off '+label+' style="'+(a.length>4||/[×^,]/.test(a)?'width:'+Math.min(36,Math.max(8,a.length+3))+'ch':'')+'">'})
 if(i<7){guide='';html=powerCard(x);migrate(x,s)}
-card.innerHTML='<div class=row><small>UNIT '+(x.u+1)+'　•　QUESTION '+x.n+' OF '+Q.filter(o=>o.u===x.u).length+'</small><select aria-label="Jump to question" onchange="go(+this.value)">'+Q.map((o,j)=>o.u===x.u?'<option value="'+j+'" '+(j===i?'selected':'')+'>Question '+o.n+(S[j]?.done?' ✓':'')+'</option>':'').join('')+'</select></div><h1>'+x.task+'</h1><p>'+guide+'</p><div class=math>'+(x.p===14&&x.n<=34?line(-10,10,0,0).split('<circle')[0]+'</svg>':'')+html+'</div><div id=msg role=status></div><details id=hint><summary>Show a hint</summary>'+x.tip+'</details><details '+(x.p===19&&x.n<=56?'open':'')+'><summary>Work area (optional)</summary>Use this space for rough calculations. Only the answer boxes above are checked.<textarea rows=5 aria-label="Working"></textarea></details><footer><button onclick="go(idx-1)" '+(!i?'disabled':'')+'>← Back</button><button class=go onclick="check()">Check answer</button><button onclick="'+(i===Q.length-1?'report()':'go(idx+1)')+'">'+(i===Q.length-1?'Results':'Next →')+'</button></footer>'
+card.innerHTML='<div class=row><small>UNIT '+(x.u+1)+'　•　QUESTION '+x.n+' OF '+Q.filter(o=>o.u===x.u).length+'</small><button onclick="intro(Q[idx].u,idx)">Unit intro</button>'+calcBtn+'<select aria-label="Jump to question" onchange="go(+this.value)">'+Q.map((o,j)=>o.u===x.u?'<option value="'+j+'" '+(j===i?'selected':'')+'>Question '+o.n+(S[j]?.done?' ✓':'')+'</option>':'').join('')+'</select></div><h1>'+x.task+'</h1><p>'+guide+'</p><div class=math>'+(x.p===14&&x.n<=34?line(-10,10,0,0).split('<circle')[0]+'</svg>':'')+html+'</div><div id=msg role=status></div><details id=hint><summary>Show a hint</summary>'+x.tip+'</details><details '+(x.p===19&&x.n<=56?'open':'')+'><summary>Work area (optional)</summary>Use this space for rough calculations. Only the answer boxes above are checked.<textarea rows=5 aria-label="Working"></textarea></details><footer><button onclick="go(idx-1)" '+(!i?'disabled':'')+'>← Back</button><button class=go onclick="check()">Check answer</button><button onclick="'+(i===Q.length-1?'report()':'advance()')+'">'+(i===Q.length-1?'Results':'Next →')+'</button></footer>'
 fields().forEach((el,j)=>{el.value=s.v[j]||'';el.oninput=()=>{previewPower();s.v[j]=el.value;s.done=false;el.className='';msg.textContent='';tabs();shelfUpdate();persist()};el.onkeydown=e=>{if(e.key==='Enter'){if(fields()[j+1])fields()[j+1].focus();else check()}}})
 previewPower();let w=document.querySelector('textarea');w.value=s.work||'';w.oninput=()=>{s.work=w.value;persist()};hint.ontoggle=()=>{if(hint.open){s.hint=true;persist()}}
 if(s.done)msg.textContent='✓ Correct. Your work is saved.'
@@ -216,7 +257,14 @@ tabs();shelfUpdate();persist();let c=+bar.value;if(c>before&&(c%8===0||c===Q.len
 function report(){pop.innerHTML='<button onclick="pop.close()">Close ×</button><h2>My results</h2>'+stats().map(([t,c,m])=>'<p>'+t+' · '+c+' / '+m+'</p>').join('')+'<button onclick="downloadCSV()">Save results CSV</button> <button onclick="pop.close();go(Math.max(0,Q.findIndex((x,i)=>!S[i]?.done)))">First unfinished question</button>';pop.showModal()}
 function downloadCSV(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['Unit,Question,Answers,Correct,Checks,Hint',...Q.map((x,i)=>{let s=S[i]||{};return [units[x.u],x.n,'"Answers: '+(s.v||[]).join(' | ').replaceAll('"','""')+'"',!!s.done,s.tries||0,!!s.hint].join(',')})].join('\n')],{type:'text/csv'}));a.download='Grade7-results.csv';a.click()}
 
-</script><script type=module>
+</script><style>
+.welcome{display:flex;align-items:center;gap:18px;background:linear-gradient(110deg,#160f3b,#5730ad);color:white;margin:12px 0;padding:15px;border-radius:14px}.welcome .pal{flex:none;width:80px}.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px}.goals div,.example{padding:15px;border-radius:12px;background:#dff4ff;font-weight:500;line-height:1.45}.goals div:nth-child(2){background:#ffeacb}.goals div:last-child{background:#dbfaec}.goals b,.example strong{display:block;font:bold 21px monospace;margin-bottom:7px}.example{margin-top:14px;background:#f1edff}.example strong{margin-top:8px;color:#542cb6}.calcBtn{background:#ffe070;border:2px solid #e7a812;color:#2d194a}#calc{position:fixed;inset: auto 12px 12px auto;margin:0;width:min(324px,94vw);background:#231750;color:white;border:2px solid #977aff;padding:14px;z-index:20;box-shadow:0 10px 60px #08042466;max-height:87vh;overflow:auto}#calc button{color:#241842;padding:9px;font-size:17px}#keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#keys button:nth-child(4n),#keys button:nth-child(-n+4){background:#b2edff}#keys button:last-child{background:#ffdb60}#screenMath{width:100%;text-align:right;color:#1c1940;font:24px monospace;margin:5px 0 10px}#trail{display:block;min-height:24px;margin-top:5px;overflow-wrap:anywhere;color:#acfff1}
+</style>
+<dialog id=calc aria-label="Calculator"><div class=row>Calculator<button onclick="calc.close()">Close ×</button></div><output id=trail></output><input id=screenMath aria-label="Calculation" placeholder="0" oninput="evaluated=false" onkeydown="if(event.key==='Enter')press('=')"><div id=keys></div><p>For 3⁴ press 3, xʸ, 4, =. For √64 press 64, √x.</p></dialog>
+<script>
+document.getElementById('keys').innerHTML='C ⌫ ( ) x² √x xʸ ÷ 7 8 9 × 4 5 6 − 1 2 3 + 0 . ± ='.split(' ').map(k=>'<button onclick="press(this.textContent)">'+k+'</button>').join('')
+</script>
+<script type=module>
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'
 import {getAuth,signInWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'
 import {getFirestore,doc,onSnapshot,setDoc} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js'
@@ -227,7 +275,7 @@ $('err').textContent=''
 $('student').onsubmit=async e=>{e.preventDefault();let name=$('un').value.trim().toLowerCase();if(name===email.split('@')[0])name=email
 try{if(name!==email)throw Error();await signInWithEmailAndPassword(auth,name,$('pw').value);$('pw').value=''}catch{$('err').textContent='Check your lesson username and password and try again.'}}
 $('teach').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=> $('err').textContent='Google sign-in did not finish. Please try again.')
-$('logout').onclick=async()=>{if(timer){clearTimeout(timer);timer=null;await write()}await signOut(auth)}
+$('logout').onclick=async()=>{calc.close();if(timer){clearTimeout(timer);timer=null;await write()}await signOut(auth)}
 function cache(o){try{localStorage.setItem(key,JSON.stringify(o))}catch{}}
 function local(){try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}}
 async function write(){timer=null;let data=JSON.parse(JSON.stringify(S)),stamp=Date.now(),ticket=++seq
@@ -236,7 +284,7 @@ try{await setDoc(ref,{...payload,[field]:idx})}catch(e){if(e.code!=='permission-
 if(ticket===seq&&JSON.stringify(S)===JSON.stringify(data)){cache({data,stamp});$('sync').textContent='Saved to Firebase'}
 }catch{$('sync').textContent='Firebase save failed. Check your connection.'}}
 function queue(){let raw=JSON.stringify(S);if(raw===last)return;last=raw;cache({data:S,stamp:Date.now(),pending:true});$('sync').textContent='Saving…';clearTimeout(timer);timer=setTimeout(write,450)}
-function show(data){S=structuredClone(data||{});Q.slice(0,7).forEach((x,j)=>{if(S[j])migrate(x,S[j])});S.rewardMax=Math.max(S.rewardMax||0,Q.filter((x,i)=>S[i]?.done).length);$('login').hidden=true;$('appbox').hidden=false;go(Math.min(Q.length-1,Math.max(0,Number.isSafeInteger(S.last)?S.last:0)))}
+function show(data){S=structuredClone(data||{});Q.slice(0,7).forEach((x,j)=>{if(S[j])migrate(x,S[j])});S.rewardMax=Math.max(S.rewardMax||0,Q.filter((x,i)=>S[i]?.done).length);$('login').hidden=true;$('appbox').hidden=false;idx=0;if(!Number.isInteger(S.last))intro(0);else go(Math.min(Q.length-1,Math.max(0,Number.isSafeInteger(S.last)?S.last:0)))}
 onAuthStateChanged(auth,user=>{
 stop?.();clearTimeout(timer);timer=null;seq++;ready=false;saveNow=()=>{};S={};$('appbox').hidden=true;$('login').hidden=false
 if(!user){$('err').textContent='';return}
@@ -255,4 +303,5 @@ show(use?c.data:latest);last=use?'':JSON.stringify(S);saveNow=queue;$('sync').te
 $('sync').textContent=teacher?'Teacher preview · Student progress unavailable':'Firebase unavailable · Working on this device only'})
 })
 </script></html>
+
 
