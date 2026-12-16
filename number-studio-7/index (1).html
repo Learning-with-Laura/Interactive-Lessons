@@ -1,0 +1,322 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Number Studio | Grade 7</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5fa;color:#202544;font:16px system-ui}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:18px 5%;background:white;border-bottom:1px solid #dedeee}header b{font-size:21px;letter-spacing:-1px}i{background:#593ab5;color:white;padding:5px 11px;border-radius:10px;margin-right:8px}main{max-width:1040px;margin:auto;padding:25px 4%}button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #d6d7e7;border-radius:10px;padding:11px;cursor:pointer}button:hover,select:hover{background:#ece8ff}button:disabled{opacity:.45}button{font-weight:600;font-size:14px}.go,.active,.go:hover{background:#5033a8;color:white}nav{margin:18px 0}nav button{flex:auto;text-align:left;padding:13px}nav span{display:block;font-weight:400;margin-top:6px;font-size:12px}progress{width:100%;height:10px;accent-color:#168675}article{background:white;border:1px solid #e0dfee;border-radius:22px;padding:clamp(14px,3vw,34px);box-shadow:0 9px 32px #29205608}h1{font-size:clamp(21px,3vw,30px);letter-spacing:-.8px;margin:16px 0}.math{background:#f3f1ff;border-radius:15px;padding:20px 10px;font:500 clamp(19px,3vw,26px)/2.2 system-ui;text-align:center;overflow:auto}small,summary,#msg,.row{font:600 14px/1.6 system-ui}small{color:#534787}input,select{max-width:100%;padding:8px;text-align:center;cursor:text;font-size:19px;line-height:1.25}select{cursor:pointer;font-size:16px}input{width:4em}input:focus,select:focus{outline:3px solid #ae9cf5}.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:15px}.grid div{font-size:15px}.grid strong{display:block;font-size:23px}svg{display:block;width:100%;max-width:590px;margin:auto;text-anchor:middle;font-size:19px;fill:#22274b}table{margin:auto;border-collapse:collapse}td{padding:3px 8px;border-bottom:2px solid #7869ae}td:first-child{border-right:2px solid #7869ae}td input,.tree input{width:2.7em}details{margin:14px 0;background:#fff5db;padding:12px 16px;border-radius:11px;line-height:1.6}details+details{background:#eef6fa}summary{cursor:pointer}textarea{width:100%;margin-top:10px;font:18px monospace;cursor:text}footer{margin-top:18px}.bad{border:2px solid #c34223;background:#fff1eb}.ok{background:#e0f8ef;border-color:#198066}#msg{margin-top:12px}#bottom{margin-top:20px;color:#616582;font-size:13px}dialog{max-width:92%;border:none;border-radius:16px}dialog::backdrop{background:#24224880}@media(max-width:580px){nav{flex-wrap:nowrap;overflow:auto}nav button{min-width:135px}main{padding:14px 3%}td{padding:2px}td input,.tree input{width:2.35em;padding:5px}.math{padding:12px 4px}header b{font-size:18px}}
+[hidden]{display:none!important}#login{max-width:470px;margin:8vh auto;background:white;border-radius:20px;padding:28px}#login input,#login button{width:100%;margin:8px 0 14px}#login input{text-align:left;cursor:text}.guide{background:#e1f5ef;border-radius:12px;padding:14px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.grid>div{background:white;border-radius:12px;padding:10px;line-height:1.5}.grid strong{font-size:19px;margin-top:10px}.grid span{display:block;font-size:14px;min-height:64px;font-weight:400}.grid input{border:2px solid #a99adc}.grid b{color:#5835ab;font-size:17px}#sync{font-size:14px;color:#245965}#err{color:#a22}#login p{line-height:1.5}</style>
+<link rel=stylesheet href="arcade.css">
+<style>
+body{background:#100c29 radial-gradient(ellipse at top,#3b2877,transparent 70%) fixed;color:#17163d;min-height:100vh;margin:0;padding:1px 0}header{background:#120d2bea;color:white;border-bottom:2px solid #7646d9;padding:9px 4%}header b{color:#ffda7c}#sync,main>.row,main>.row small,#bottom{color:#adf8ff}main{padding:14px 3%;max-width:1110px}#login{margin:4vh auto;padding:0 25px 22px;overflow:hidden;border:2px solid #9976ff;box-shadow:0 0 52px #723be575}#login:before{content:"";display:block;margin:0 -25px 18px;aspect-ratio:3.28;background:var(--arcade) center top/100% auto}#login h1{margin:4px 0}#login p{margin:6px 0}#login button{margin:4px 0}#login input{margin:4px 0 9px}
+#stage{display:flex;align-items:center;gap:15px;background:#211943;border:2px solid #805ad8;border-radius:15px;overflow:hidden;margin-bottom:10px;color:#fff}#scene{width:36%;aspect-ratio:3.28;background:var(--arcade) center top/100% auto}.crew{flex:1;padding:8px 12px 8px 0}.crew b{font:900 16px monospace;color:#ffda76}.crew button{float:right;background:#493385;color:white;border:1px solid #9473eb;padding:5px 10px}.shelf{display:flex;gap:6px;clear:both;padding-top:5px}.pal{display:inline-block;width:clamp(39px,5vw,62px);aspect-ratio:1;background-image:var(--arcade);background-size:854% auto;background-position:var(--x) 94%;border:2px solid #ffca55;border-radius:8px;vertical-align:middle;box-shadow:0 0 10px #ffbd4733}.locked{filter:grayscale(1) brightness(.55);border-color:#9e92cc}nav{margin:9px 0 14px;gap:6px}nav button{background:#251e49;border:1px solid #534880;color:white;border-top:4px solid var(--tone,#a788ff);padding:9px}nav button:nth-child(2){--tone:#5fe4ff}nav button:nth-child(3){--tone:#ffae50}nav button:nth-child(4){--tone:#fa74ac}nav button:nth-child(5){--tone:#63edb4}nav button.active,nav button:hover{background:#6940d8}nav span{margin-top:2px}article{padding:20px;border:2px solid #c6b6fa}h1{margin:6px 0 12px}article p:empty{display:none}.math{background:#f1efff}article:has(.steps) .math{padding:0;background:transparent;line-height:1.35}.given{background:#231948;color:white;padding:13px;border-radius:12px;font-size:clamp(22px,3vw,32px);font-weight:800}.given small{color:#c6b9ff;display:block;letter-spacing:2px;font-size:12px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:12px 0}.steps label{background:#dcf6ff;color:#07557e;padding:14px 9px;border-radius:14px;font-size:18px;font-weight:800;display:flex;align-items:center;flex-direction:column}.steps label:nth-child(2){background:#ffe8cd;color:#923b0e}.steps label:last-child{background:#def9ed;color:#095742}.steps span{font:500 15px/1.4 system-ui;color:#242541;margin:6px 0 10px;flex:1}.steps input{border:2px solid currentColor;font-weight:800;font-size:22px}#formula{font:bold 28px system-ui;padding:8px;background:#f2efff;border-radius:12px}#formula small{margin-right:15px}#formula b{color:#075a9b}#formula sup{color:#ac4304}#formula em{color:#04674c;font-style:normal}.go{background:#6035da;box-shadow:0 3px #382285}details{margin:9px 0;padding:10px 14px}#prize{background:#1b103c;color:white;border:3px solid #ffcd59;text-align:center;width:450px;padding:24px}#prize .pal{width:135px}#prize h2{color:#ffda72}#prize::backdrop{background:#0d0927ce}.collection{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.collection .pal{width:100%!important}#prize[open]{animation:rise .35s ease-out}@keyframes rise{from{transform:scale(.8);opacity:.3}}@media(max-width:700px){#scene{display:none}.crew{padding:10px}.shelf{justify-content:space-around}.crew b{font-size:13px}article{padding:12px}.steps{grid-template-columns:1fr 1fr}.steps label:last-child{grid-column:1/-1}.steps label{font-size:16px;padding:9px}.steps span{font-size:14px}#login{margin:2vh 10px}#formula small{display:block}nav button{min-width:130px}}@media(prefers-reduced-motion:reduce){#prize[open]{animation:none}}
+</style>
+<style>header button{background:#fff;color:#211943;border:1px solid #c6b6fa}header button:hover{background:#e9e0ff;color:#211943}header button:focus-visible{outline:3px solid #ffda76;outline-offset:3px}</style>
+<dialog id=prize></dialog><section id=login><small>LEARNING WITH LAURA　 /　 GRADE 7</small><h1>Number Studio</h1><p>Use your usual lesson username and password.</p><form id=student><label>Username<input id=un autocomplete=username required></label><label>Password<input id=pw type=password autocomplete=current-password required></label><button class=go>Student sign-in</button></form><button id=teach>Teacher sign-in with Google</button><p role=status id=err>Connecting to Firebase…</p></section><div id=appbox hidden><header><span id=sync></span><button id=logout>Sign out</button><b><i>∑</i> Number Studio</b><button onclick="report()">My results ↗</button></header>
+<section id=teacherPanel hidden><div class="row"><h2>Robert · Live teacher dashboard</h2><button id=previewToggle>Open teacher preview</button><button id=csvTeacher disabled>Download CSV</button><button id=jsonTeacher disabled>Download JSON</button></div><p id=liveStatus>Waiting for Firebase…</p><div id=liveSummary></div><div id=liveUnits></div><h3>Question-by-question activity</h3><div id=liveRows></div></section><main id=lessonMain><div id=stage><div id=scene></div><div class=crew><button onclick="collection()">My Pixel Pals</button><b id=target></b><div class=shelf id=shelf></div></div></div><div class=row><small>GRADE 7　 /　 NUMBER SENSE</small><span id=count></span></div><progress id=bar></progress><nav></nav><article id=card></article><div class=row id=bottom><span id=save></span><button id=resetPreview hidden onclick="if(confirm('Reset only this teacher preview?')){S={};idx=0;intro(0)}">Reset preview</button></div></main></div><dialog id=pop></dialog>
+<script>const units=['Number theory','Squares & square roots','Multiples & factors','Integers','Decimals'],Q=[]
+let u=0,p=6,n=0,tip='',task=''
+function group(t,h){task=t;tip=h}
+function q(body,...a){Q.push({u,p,n:++n,task,tip,body,a:a.map(String)})}
+const pow=(b,e)=>b+'<sup>'+e+'</sup>',times=(b,e)=>Array(e).fill(b).join(' × ')
+group('Complete the power table','In 3⁴, the base is 3 and the exponent counts four factors. 3 × 3 × 3 × 3 = 81. Type 3^4 using Shift + 6.')
+;[[4,5],[3,3],[6,3],[2,4],[7,2],[3,6],[8,4]].forEach(([b,e],i)=>{
+let a=[times(b,e),b+'^'+e,b,e,b**e],r=[]
+q('<div class="grid">'+['Product','Power','Base','Exponent','Value'].map((k,j)=>{let given=i<3?j===0:i<5?j===1:j===2||j===3;if(!given)r.push(a[j]);return '<div>'+k+'<strong>'+(given?(j===1?pow(b,e):a[j]):'_')+'</strong></div>'}).join('')+'</div>',...r)})
+p++
+group('Find the value','Multiply the base by itself as many times as the exponent indicates factors. For any non-zero base, an exponent of 0 gives 1. An exponent of 1 gives the base.')
+;[[10,4],[9,3],[45,0],[7,3],[16,1],[279,1],[2,5],[8,3],[533,0]].forEach(([b,e])=>q(pow(b,e)+' = _',b**e))
+group('Compare the powers','For equal bases greater than 1, compare exponents. For equal positive exponents, compare positive bases. Otherwise evaluate both sides.')
+;['4³ _ 4⁵','2⁴ _ 2⁶','3¹ _ 3⁰','1⁸ _ 1⁶','8³ _ 9³','7³ _ 3⁷'].forEach((t,i)=>q(t,'<<>=<<'[i]))
+group('Order the powers from least to greatest','Evaluate each power first. Write the powers using ^, separated by commas.')
+q('2³　2²　2¹　2⁴<br>_', '2^1,2^2,2^3,2^4')
+q('1⁵　2⁷　3²　5⁷<br>_', '1^5,3^2,2^7,5^7')
+group('Use powers of 10','Each digit multiplies its place value. For example, 243 = 2 × 10² + 4 × 10¹ + 3 × 10⁰. Type 10^2 for 10².')
+q('2956 = _ × 10³ + _ × 10² + _ × 10¹ + _ × 10⁰',2,9,5,6)
+q('12 468 = 1 × _ + 2 × _ + 4 × _ + 6 × _ + 8 × _','10^4','10^3','10^2','10^1','10^0')
+function expand(v){let a=[],b=[];[...String(v)].forEach((d,i,s)=>{let e=s.length-i-1;if(+d){a.push(d*10**e);b.push(d+'×10^'+e)}});return [a,b.join('+')]}
+q('7361 = _',expand(7361)[1])
+q('9 × 10⁵ + 4 × 10⁴ + 6 × 10³ + 9 × 10² + 1 × 10¹ + 2 × 10⁰ = _',946912)
+q('8 × 10⁵ + 3 × 10³ + 6 × 10⁰ = _',803006)
+group('Expand, then use powers of 10',tip+' Omit places with zero digits.')
+for(let v of [875,7180,1024,59003]){let [a,b]=expand(v);q(v+' = '+a.map(()=> '_').join(' + ')+'<br>Using powers = _',...a,b)}
+u++;p++;n=0
+group('Find the missing digit or square','Squaring means multiplying a number by itself. The last digit of 29² is the last digit of 9 × 9.')
+;[15,26,43,30,21,28,12,35,49,10,16,14].forEach((v,i)=>q(v+'² = '+(i<6?Math.floor(v*v/10):'')+'_',i<6?v*v%10:v*v))
+group('Choose = or ≠','Square the proposed root and compare it with the number under the radical. For example, √64 = 8 because 8 × 8 = 64.')
+;['√170 _ 13','√196 _ 14','√44 _ 22','9 _ √99','28 _ √784','√400 _ 20'].forEach((s,i)=>q(s,'≠=≠≠=='[i]))
+p++
+group('Build a factor tree','Split each number into factors. Carry a prime straight down. Stop when every leaf is prime. Write repeated primes as powers, as in 45 = 3 × 3 × 5 = 3² × 5.')
+for(let [v,l,r,a,b,c,d] of [[50,5,10,5,5,2],[24,4,6,2,2,2,3],[81,9,9,3,3,3,3],[117,13,9,13,3,3],[175,5,35,5,5,7],[78,2,39,2,3,13]]){
+let f=[a,b,c,...(d?[d]:[])].sort((x,y)=>x-y)
+q('<div class="tree"><b>'+v+'</b><div>╱　　　　 ╲</div>_　　 _<div>'+(d?'╱　╲':'│')+'　　 ╱　╲</div>'+(d?'_ × ':'')+'_ × _ × _</div>Prime factors = _<br>Exponent form = _',l,r,a,b,c,...(d?[d]:[]),f.join('×'),[...new Set(f)].map(x=>x+(f.lastIndexOf(x)>f.indexOf(x)?'^'+(f.lastIndexOf(x)-f.indexOf(x)+1):'')).join('×'))}
+group('Find the square root','Find two equal positive factors. √64 = √(8 × 8) = 8.')
+for(let x of [2,4,10,11,13,14])q('√'+x*x+' = √(_ × _) = _',x,x,x)
+function line(lo,hi,start,end){
+let x=i=>30+540*(i-lo)/(hi-lo)
+return '<svg viewBox="0 0 600 124"><path d="M30 80H570" stroke="currentColor"/>'+Array.from({length:hi-lo+1},(_,i)=>'<path stroke="currentColor" d="M'+x(lo+i)+' 73v14"/><text x="'+x(lo+i)+'" y="110">'+(lo+i)+'</text>').join('')+'<circle cx="'+x(start)+'" cy="80" r="5"/><path fill="none" stroke="#7350ce" stroke-width="3" d="M'+x(start)+' 78 Q'+((x(start)+x(end))/2)+' -10 '+x(end)+' 76"/><path fill="#7350ce" d="M'+x(end)+' 80l'+(end>start?-14:14)+' -6 v-10Z"/><text x="'+((x(start)+x(end))/2)+'" y="24">'+(n===30&&u===1?'√4':(end>start?'+':'')+(end-start))+'</text></svg>'}
+group('Locate the roots on the number line','The example places √4 at 2. Enter the position of each remaining arrow.')
+q(line(0,14,2,2)+[16,100,121,169,196].map(x=>'√'+x+' → _').join('　'),4,10,11,13,14)
+group('Find the neighbouring integers','Find consecutive squares around the number. Since 49 < 55 < 64, √55 lies between 7 and 8.')
+for(let v of [130,90,175,114])q('√'+v+' lies between '+(v===130?'11':'_')+' and _.',...(v===130?[]:[Math.floor(Math.sqrt(v))]),Math.ceil(Math.sqrt(v)))
+u++;p++;n=0
+group('Find the greatest common factor','List all positive factors in ascending order, separated by commas. Include 1 and the number itself. Choose the largest shared factor.')
+q('Factors of 12　_<br>Factors of 20　_<br>Common factors　_<br>GCF　_', '1,2,3,4,6,12','1,2,4,5,10,20','1,2,4',4)
+group('Find the least common multiple','List positive multiples up to 100 in ascending order, separated by commas. The first shared multiple is the LCM.')
+let mult=x=>Array.from({length:Math.floor(100/x)},(_,i)=>x*(i+1)).join(',')
+q('Multiples of 6　_<br>Multiples of 15　_<br>Common multiples　_<br>LCM　_',mult(6),mult(15),mult(30),30)
+p++
+for(let [a,ds,given] of [[[18,24],[2,3],[9,3]],[[70,105],[5,7],[14]],[[64,88],[8],[11]],[[15,35,70],[5],[3]],[[16,32,48],[4,4],[4,1]],[[12,36,84],[3,4],[4,1,7]],[[8,12],[4],[2]],[[30,36],[3,2],[10]],[[18,48],[6],[3]],[[15,40,50],[5,2],[8,3]],[[10,30,45],[5,2,3],[]],[[8,12,24],[4,2,3],[]]]){
+let l=n>=8,k=l?'LCM':'GCF',r=[],s='<table>'
+group('Complete the '+k+' ladder',l?'Divide at least two entries by a common divisor. Carry other entries down. Multiply the left column and bottom row.':'Divide every entry by the same common divisor. Multiply the divisors in the left column.')
+for(let i=0;i<=ds.length;i++){
+s+='<tr><td>'+(i<ds.length?(r.push(ds[i]),'_'):'')+'</td>'+a.map(x=>'<td>'+(!i||given.includes(x)?x:(r.push(x),'_'))+'</td>').join('')+'</tr>'
+if(i<ds.length)a=a.map(x=>x%ds[i]?x:x/ds[i])}
+let f=ds.concat(l?a:[])
+q(s+'</table>'+k+' = '+(f.length>1?'_ = ':'')+'_',...r,...(f.length>1?[f.join('×')]:[]),f.reduce((a,b)=>a*b))}
+u++;p++;n=0
+group('Identify integers and write their opposites','Enter the opposite of each integer. Enter N for each non-integer. Integers include zero and positive and negative whole numbers.')
+q(['−15','0.04','√5','7','−6','4½','8.1','120','−3.3','29'].map(x=>x+' → _').join('　'),15,'N','N',-7,6,'N','N',-120,'N',-29)
+group('Write a signed integer','Use zero as your reference. A gain is positive. A loss is negative.')
+;['Gain 45 kg','Withdraw $200','12°C below 0°C','140 m above sea level','Deposit $35','Lose 2 kg'].forEach((s,i)=>q(s+'　_',[45,-200,-12,140,35,-2][i]))
+p++
+group('Write one integer','Greater numbers lie farther right on a number line. Opposites are equally far from zero.')
+;['Greater than −2','Less than −5','Greater than −3 but less than +2','Between −4 and +3','Outside the interval from −4 to 8','Opposite of +6','Opposite of −5'].forEach((s,i)=>q(s+'　_',[-1,-6,0,2,9,-6,5][i]))
+group('Order from least to greatest','Enter numbers only, separated by commas. Start at the left of the number line.')
+;[[-14,-38,19,-4,6],[15,16,-4,-3,2],[23,-3,11,-15,0],[-5,9,32,-7,0]].forEach((a,i)=>q(a.map(x=>x+['',' m','','°C'][i]).join(', ')+'<br>_',a.sort((a,b)=>a-b).join(',')))
+group('Match the diagram','Start at the dot and follow the arrow. Adding a negative moves left. Subtracting a negative moves right.')
+;[[-3,3,2,-2,'(+2) + (−4)|(+2) − (−4)|(+2) + (+4)'],[-5,0,-4,-1,'(−4) − (+3)|(−4) − (−3)|(−3) + (+4)'],[-9,-4,-5,-9,'(−5) + (−4)|(−5) + (+4)|(−5) − (−4)'],[-1,4,3,0,'(+3) − (−3)|(+3) + (−3)|(+3) + (+3)'],[-2,3,-1,3,'(−1) − (+4)|(+4) − (−1)|(−1) + (+4)'],[3,8,8,6,'(+8) + (+2)|(+8) − (−2)|(+8) + (−2)']].forEach(([a,b,c,d,t],i)=>q(line(a,b,c,d)+t.split('|').map((s,j)=>'ABC'[j]+'. '+s).join('<br>')+'<br>Choice _','ABABCC'[i]))
+function batch(s,ans){s.split('|').forEach((t,i)=>q(t+' = _',ans[i]))}
+p++
+group('Add using the number line','Begin at the first number. Move right to add a positive and left to add a negative.')
+batch('(+3) + (+6)|(−4) + (−1)|(−8) + (−1)|(−6) + (−4)|(−4) + (−4)|(+7) + (−3)|(−6) + (+7)|(+5) + (−9)|(+3) + (−1)|(−10) + (+3)',[9,-5,-9,-10,-8,4,1,-4,2,-7])
+group('Subtract integers','Keep the first number and add the opposite of the second. For example, 5 − (−7) = 5 + 7.')
+batch('(+14) − (+7) = (+14) + (−7)|(−5) − (−6) = (−5) + (+6)|(+7) − (−1)|(−7) − (+11)|(−13) − (−2)|(−9) − (+7)',[7,1,8,-18,-11,-16])
+function steps(s,order,mid,ans){
+group('Which operation comes first?','Work inside brackets first, then multiply or divide from left to right, then add or subtract from left to right. Parentheses around a single signed number show its sign.')
+s.split('|').forEach((t,i)=>q(t+'<br><small>First operation</small> _ <small>Its value</small> _ <small>Final answer</small> _',order[i],mid[i],ans[i]))}
+steps('(−3) + (−4) + (−5)|(−1) + (+6) − (+8)|(+8) − (+12) + (−3)|(−7) − (−8) + (+9)|(−10) + (−6) − (+4)|(+4) − (−8) + (−3)','LLLLLL',[-7,5,-4,1,-16,12],[-12,-3,-7,10,-20,9])
+p++
+group('Multiply integers','Multiply the magnitudes. Like signs give a positive product and unlike signs give a negative product. A zero factor makes the product zero.')
+batch('(−5) × (+4)|(+7) × (+9)|(+6) × (+7)|(+2) × (−3)|(+4) × (−9)|(+4) × (−10)|(−6) × (+6)|(−6) × (−3)|(−2) × 0|(−12) × (+8)',[-20,63,42,-6,-36,-40,-36,18,0,-96])
+group('Divide integers','Divide the magnitudes. Like signs give a positive quotient and unlike signs give a negative quotient.')
+batch('(−20) ÷ (−4)|(+25) ÷ (−5)|(−9) ÷ (+3)|(+4) ÷ (+2)|(−21) ÷ (−7)|(−35) ÷ (+5)|(+68) ÷ (−17)|(−64) ÷ (+16)|(−12) ÷ (+12)|(−2) ÷ (+1)',[5,-5,-3,2,3,-7,-4,-4,-1,-2])
+steps('(−5) − (−2) × (−4)|(−10) + (−6) ÷ (+2)|(−9) ÷ (−3) + (−9)|(−14) ÷ (−2) + (−6)|(−4) + (−2) × (−4)|(−3) × (−6) ÷ (−2)|(−25) + (−9) × (−2)|(−2) + (+12) ÷ (−6)|(−8) ÷ (−4) × (−10)','RRLLRLRRL',[8,-3,3,7,8,18,18,-2,2],[-13,-13,-6,1,4,-9,-7,-4,-20])
+u++;p++;n=0
+group('True or false?','Line up decimal points and compare corresponding places. Trailing zeros after the decimal do not change the value.')
+'8.04 = 8.4|6.30 = 6.3|4.804 > 4.084|7.53 < 7.053|2.584 = 2 + 0.05 + 0.008 + 0.0004|17.189 = 10 + 7 + 0.1 + 0.08 + 0.009'.split('|').forEach((t,i)=>q(t+'　_','FTTFFT'[i]))
+group('Place the decimal point and add zeros as needed','Multiplying by 0.01 is like dividing by 100. Dividing by 0.01 is like multiplying by 100.')
+batch('54 × 0.01|12 ÷ 0.1|2.075 × 100|146 ÷ 0.01|3.005 ÷ 0.01|0.068 × 100|2.889 × 0.1|11.64 × 10',[.54,120,207.5,14600,300.5,6.8,.2889,116.4])
+p++
+group('Find the value',tip)
+batch('5.867 × 0.001|0.012 × 10|0.219 × 0.01|548 × 0.001|0.0084 ÷ 0.01|2.413 ÷ 10|19.01 ÷ 0.001|0.315 ÷ 100',[.005867,.12,.00219,.548,.84,.2413,19010,.00315])
+group('Add or subtract','Align decimal points and fill empty places with zeros. For example, 6.5 = 6.500.')
+batch('70.86 + 7.07|98.04 − 6.10|100 − 6.23|9.02 + 92|6.71 + 68.9|603 + 7.28|400 − 5.87|6.96 − 4.106|701.4 − 2.13',[77.93,91.94,93.77,101.02,75.61,610.28,394.13,2.854,699.27])
+steps('67.08 + 9.2 − 6.72|21.42 − 16.9 + 7.65|722.9 − 69 + 409.12|26.99 − 18.12 − 8.86|56.45 + 47.58 − 20.98|600 − 124.8 − 469.91','LLLLLL',[76.28,4.52,653.9,8.87,104.03,475.2],[69.56,12.17,1063.02,.01,83.05,5.29])
+p++
+group('Multiply and place the decimal point','Multiply as whole numbers. Count the decimal places in both factors together and place the decimal that many places from the right.')
+batch('18.2 × 0.3|11.93 × 0.04|7.11 × 0.006|0.096 × 9|3.08 × 0.26|0.253 × 0.14|68.02 × 0.4|2.43 × 1.6|104.1 × 3.2|1.92 × 0.35|5.76 × 0.19|3.43 × 26',[5.46,.4772,.04266,.864,.8008,.03542,27.208,3.888,333.12,.672,1.0944,89.18])
+group('At the candy shop','Multiply each price by the quantity. Add the purchases together, then subtract the total from the amount paid.')
+;['How much does Mary pay for three bags of candies?','How much does her sister Judy pay for two boxes of chocolates?','What is the total their mother pays for all five items?','Their mother pays with $50. How much change does she receive?'].forEach((t,i)=>q('<small>3 candy bags at $7.99 each · 2 chocolate boxes at $8.99 each</small><br>'+t+' $ _',[23.97,17.98,41.95,8.05][i]))
+p++
+group('Rewrite, then use long division','Multiply both numbers by the same power of ten until the divisor is a whole number. Use the work area to divide.')
+q('1.08 ÷ 0.6 = 10.8 ÷ 6 = _',1.8)
+q('0.768 ÷ 0.08 = _ ÷ _ = _',76.8,8,9.6)
+q('625 ÷ 2.5 = _ ÷ _ = _',6250,25,250)
+group('Divide decimals',tip)
+batch('2.24 ÷ 0.07|0.1875 ÷ 0.75|5390 ÷ 1.1|40.5 ÷ 0.9|6.24 ÷ 0.4|4.25 ÷ 1.7',[32,.25,4900,45,15.6,2.5])
+steps('16.39 − 6.2 × 0.7|4.2 + (5 × 1.6)|67.5 ÷ 0.05 ÷ 0.2|53.9 − 12.8 ÷ 3.2','RRLR',[4.34,8,1350,4],[12.05,12.2,6750,49.9])
+group('Find the average','Add the numbers and divide by how many there are.')
+batch('Mean of 8.4, 3.7, 6.38|Mean of 4.27, 13.28, 9.15, 5.62|Mean of 4.91, 1.35, 6.5, 3.7, 5.49',[6.16,8.08,4.39])
+</script><script>
+const lessons=[
+['Read the little number','Write repeated multiplication as a power.','Compare powers and put them in order.','Use powers of 10 to show place value.','3 × 3 × 3 × 3 = 3⁴ = 81','The base is 3. The exponent is 4 because you see four 3s. The value is 81.','Try the calculator. Press 3, then xʸ, then 4, then =.'],
+['From side length to area and back','Find squares and square roots.','Break numbers into prime factors using a factor tree.','Locate square roots between whole numbers.','8² = 64　•　√64 = 8','A square with 8 tiles along each side holds 64 tiles. If you know there are 64 tiles, the square root tells you the side length.','Try 64, then √x.'],
+['Groups and patterns','Tell factors and multiples apart.','Find the greatest common factor (GCF) to make equal groups.','Find the least common multiple (LCM) to match repeating schedules.','6, 12, 18, 24　•　8, 16, 24','Two lights flash together. One flashes every 6 seconds and the other every 8. Their first shared positive multiple is 24. They flash together again after 24 seconds.','For factors, ask what divides evenly. For multiples, skip-count.'],
+['Move above and below zero','Identify integers, opposites and their order.','Add and subtract on a number line.','Multiply and divide signed numbers and choose which operation comes first.','−4 + 7 = 3','Start at −4°C. A rise of 4 degrees brings you to zero. Another 3 degrees brings you to 3°C.','Use the minus key before a number to enter a negative.'],
+['Make every decimal place count','Compare decimals and scale them by powers of 10.','Add, subtract, multiply and divide decimals.','Solve money problems and calculate averages.','3 × $2.45 = $7.35','Three snacks cost $2.45 each. Three lots of $2 make $6. Three lots of 45¢ make $1.35. Add them to get $7.35.','Estimate first. Three snacks at about $2.50 each should cost about $7.50.']]
+const practiceTasks=[['3⁴','Press 3, xʸ, 4, then =.','3^4','=',81],['√64','Press 6, 4, then √x.','64','√x',8],['6 × 4','Press 6, ×, 4, then =.','6*4','=',24],['−4 + 7','Press −, 4, +, 7, then =.','-4+7','=',3],['3 × 2.45','Press 3, ×, 2, ., 4, 5, then =.','3*2.45','=',7.35]];
+let activePractice=null;
+function practiceDone(j){return !!S.introPractice?.[j]||Q.some((x,i)=>x.u===j&&(S[i]?.tries>0||S[i]?.done))||!practiceTasks[j]}
+function practiceBox(j,start,first){let t=practiceTasks[j],done=practiceDone(j);activePractice=t&&!done?j:null;return (t?'<section class="practice"><h2>Calculator challenge</h2><div class="row"><div><strong>'+t[0]+' = ?</strong><p>'+t[1]+'</p></div><button class="calcBtn bigCalc" onclick="openPractice()">OPEN CALCULATOR</button></div><p id="practiceStatus" role="status">'+(done?'✓ Practice complete or unit already started.':'Complete this calculation to unlock the unit.')+'</p></section>':'')+'<footer><button id="startUnit" class="go" '+(done?'':'disabled')+' onclick="go('+start+')">'+(start===first?'Start unit':'Continue at question '+Q[start].n)+' →</button></footer>'}
+function openPractice(){if(!calc.open)calc.show();screenMath.value='';trail.textContent='';evaluated=false;screenMath.focus()}
+function checkPractice(s,key,r){if(activePractice===null)return;let j=activePractice,t=practiceTasks[j];let normalized=s.replaceAll('×','*').replaceAll('÷','/').replaceAll('−','-').replace(/\s/g,'');if(key===t[3]&&normalized===t[2]&&Math.abs(r-t[4])<1e-9){S.introPractice??={};S.introPractice[j]=true;activePractice=null;document.getElementById('practiceStatus').textContent='✓ Excellent! Calculator challenge complete. Close the calculator and start your unit.';document.getElementById('startUnit').disabled=false;persist();trail.textContent+=' ✓ Challenge complete'}else{trail.textContent+=' · Try the exact challenge calculation.'}}
+function intro(j,resume){
+let a=lessons[j],first=Q.findIndex(x=>x.u===j),next=Q.findIndex((x,i)=>x.u===j&&!S[i]?.done)
+let start=Number.isInteger(resume)&&Q[resume]?.u===j?resume:next<0?first:next
+idx=start;S.last=start;S.activity={kind:'intro',unit:j,question:start,at:Date.now()};persist();tabs();shelfUpdate()
+Array.from(document.querySelectorAll('nav button')).forEach((b,k)=>b.classList.toggle('active',k===j))
+card.innerHTML='<div class="row"><small>UNIT '+(j+1)+' / '+units[j].toUpperCase()+' · '+Q.filter(x=>x.u===j).length+' QUESTIONS</small>'+calcBtn+'</div><div class="welcome">'+portrait(([5,2,4,1,3][j]??j%6))+'<h1>'+a[0]+'</h1></div><h3>What you’ll learn</h3><div class="goals">'+a.slice(1,4).map((t,i)=>'<div><b>0'+(i+1)+'</b>'+t+'</div>').join('')+'</div><div class="example"><small>WORKED EXAMPLE</small><strong>'+a[4]+'</strong>'+a[5]+'</div>'+practiceBox(j,start,first)
+scrollTo(0,0)}
+function advance(){let j=Q[idx+1].u;if(j===Q[idx].u)go(idx+1);else intro(j,idx+1)}
+const calcBtn='<button class="calcBtn" onclick="toggleCalc()">Calculator</button>'
+function calculate(str){
+let s=str.replaceAll('×','*').replaceAll('÷','/').replaceAll('−','-').replaceAll(' ','')
+let i=0
+function atom(){
+if(s[i]==='('){i++;let n=sum();if(s[i++]!==')')throw Error();return n}
+let m=s.slice(i).match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);if(!m)throw Error();i+=m[0].length;return Number(m[0])}
+function unary(){if(s[i]==='-'){i++;return -unary()}let n=atom();if(s[i]==='^'){i++;return n**unary()}return n}
+function term(){let n=unary();while(['*','/'].includes(s[i])){let op=s[i++],b=unary();if(op==='/'&&b===0)throw Error('Cannot divide by zero');n=op==='*'?n*b:n/b}return n}
+function sum(){let n=term();while(['+','-'].includes(s[i])){let op=s[i++],b=term();n+=op==='+'?b:-b}return n}
+let result=sum();if(i!==s.length||!Number.isFinite(result))throw Error();return result}
+function toggleCalc(){if(calc.open)calc.close();else{calc.show();screenMath.focus()}}
+let evaluated=false
+function press(key){
+let s=screenMath.value;trail.textContent=''
+if(key==='±'){screenMath.value=s?'−('+s+')':'−'}else if(key==='C')screenMath.value=''
+else if(key==='⌫')screenMath.value=s.slice(0,-1)
+else if(['=','√x','x²'].includes(key)){
+try{let v=calculate(s);if(key==='√x'&&v<0)throw Error('Use a non-negative number')
+let r=key==='√x'?Math.sqrt(v):key==='x²'?v*v:v
+if(!Number.isFinite(r))throw Error()
+trail.textContent=(key==='√x'?'√('+s+')':key==='x²'?'('+s+')²':s)+' ='
+screenMath.value=String(+r.toPrecision(14));evaluated=true;checkPractice(s,key,r);return
+}catch(e){trail.textContent=e.message||'Check the calculation';return}}
+else screenMath.value=(evaluated&&/^[0-9.(]$/.test(key)?'':s)+(key==='xʸ'?'^':key)
+evaluated=false}
+
+const friends=['Pip','Blaze','Flint','Sprout','Byte','Maple']
+function portrait(j,locked=false){return '<span role="img" aria-label="'+friends[j]+(locked?' locked':'')+'" class="pal '+(locked?'locked':'')+'" style="--x:'+((142+196*j-98)/1476*100)+'%"></span>'}
+function shelfUpdate(){
+let c=+bar.value,k=Math.floor(c/8)
+document.getElementById('shelf').innerHTML=friends.map((_,j)=>portrait(j,k<=j)).join('')
+document.getElementById('target').textContent=c===Q.length?'All missions complete':(k+1)*8>Q.length?'Final trophy · '+(Q.length-c)+' to go':friends[k%6]+' · '+(8-c%8)+' correct to '+(k<6?'unlock':'level up')
+}
+function collection(){
+let k=Math.floor(+bar.value/8)
+prize.innerHTML='<h2>My Pixel Pals</h2><div class="collection">'+friends.map((name,j)=>'<div>'+portrait(j,k<=j)+'<br>'+name+'<br>'+(k<=j?'At '+8*(j+1)+' correct':'Level '+Math.ceil((k-j)/6))+'</div>').join('')+'</div><button onclick="prize.close()">Back to math</button>'
+prize.showModal()
+}
+function win(c){
+let j=(c/8-1)%6
+prize.innerHTML=c===Q.length?'<h2>Number Studio champion</h2><p>All '+Q.length+' questions solved!</p>':portrait(j)+'<h2>'+friends[j]+(c<=48?' unlocked!':' reached level '+Math.ceil(c/48)+'!')+'</h2><p>'+c+' correct answers across your units</p>'
+prize.innerHTML+='<button onclick="prize.close()">Continue</button>';prize.showModal()
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<45;i++){let f=document.createElement('span');f.style.cssText='pointer-events:none;position:absolute;top:0;width:6px;height:10px;left:'+Math.random()*98+'%;background:'+['#fd7','#f5a','#6ef','#af7'][i%4];prize.append(f);f.animate([{transform:'translateY(-20px)'},{transform:'translateY(400px) rotate(600deg)'}],900+Math.random()*1100).onfinish=()=>f.remove()}
+}
+const pairs=[[4,5],[3,3],[6,3],[2,4],[7,2],[3,6],[8,4]]
+function powerCard(x){
+let [b,e]=pairs[x.n-1],simple=x.n<4
+let items=simple?[['Base','Which number repeats?'],['Exponent','How many times does it appear?']]:[['Product','Write the multiplication using x between factors.']]
+items.push(['Value','Multiply the factors. What is the result?'])
+let given=simple?times(b,e):x.n<6?pow(b,e):'Base '+b+'　·　Exponent '+e
+return '<div class="given"><small>'+(simple?'REPEATED MULTIPLICATION':x.n<6?'POWER':'BUILD THE PRODUCT')+'</small>'+given+'</div><div class="steps">'+items.map(([name,t],j)=>'<label>'+(j+1)+'. '+name+'<span>'+t+'</span><input autocomplete="off" aria-label="'+name+'" '+(name==='Product'?'style="width:100%"':'inputmode="numeric"')+'></label>').join('')+'</div><div id="formula" aria-live="polite"><small>'+(simple?'Your power builds here':'Your equation')+'</small><b id="pb"></b><sup id="pe"></sup> = <em id="pv"></em></div>'
+}
+function previewPower(){
+if(idx>6)return
+let els=fields(),[b,e]=pairs[idx]
+function fill(id,v){document.getElementById(id).textContent=v||'□'}
+fill('pb',idx<3?els[0].value:b);fill('pe',idx<3?els[1].value:e);fill('pv',els.at(-1).value)
+}
+
+Q.slice(0,7).forEach((x,i)=>{
+x.task=i<3?'Build a power':i<5?'Unpack the power':'Write the multiplication'
+x.tip='For example, 3 × 3 × 3 × 3 = 3⁴ = 81. The base is 3. The exponent is 4 because there are four 3s. The value is 81.'
+if(i<3)x.a.shift()
+else x.a=[x.a[0],x.a.at(-1)]
+})
+function migrate(x,s){
+if(x.u===0&&x.n<=7&&Array.isArray(s.v)&&s.v.length>x.a.length)s.v=x.n<4?s.v.slice(1):[s.v[0],s.v.at(-1)]
+}
+let S={},idx=0
+
+const state=()=>S[idx]??={v:[],tries:0},fields=()=>[...document.querySelectorAll('.math input,.math select')]
+let saveNow=()=>{};function persist(){saveNow()}
+function stats(){let total=Q.filter((x,i)=>S[i]?.done).length;bar.max=Q.length;bar.value=total;count.textContent=total+' / '+Q.length+' correct';return units.map((t,j)=>{let a=Q.filter(x=>x.u===j),c=Q.filter((x,i)=>x.u===j&&S[i]?.done).length;return [t,c,a.length]})}
+function tabs(){document.querySelector('nav').innerHTML=stats().map(([t,c,m],j)=>'<button class="'+(Q[idx].u===j?'active':'')+'" onclick="intro('+j+')">'+(j+1)+'. '+t+'<span>'+c+' of '+m+' correct</span></button>').join('')}
+function go(i){
+if(!practiceDone(Q[i].u)){intro(Q[i].u,i);return}activePractice=null;
+idx=i;S.last=i;S.activity={kind:'question',unit:Q[i].u,question:i,at:Date.now()};let x=Q[i],s=state(),k=0;tabs();shelfUpdate()
+let guide=x.task.includes('operation')?'Choose the left or right operation, then enter its result and the final answer.':x.u===0&&[23,24].includes(x.n)?'Type powers with ^ and separate them with commas.':x.u===0&&x.n>=25?'Use ^ for exponents, x for multiplication and + between terms.':x.u===1&&x.n>=19&&x.n<=24?'Use x between factors and ^ for exponents. Carry a single prime down the straight branch.':x.u===2&&x.n<=2?'Separate numbers with commas, from smallest to largest. Include positive multiples up to 100 only.':x.u===2?'Enter divisors on the left. Use x between factors in the multiplication sentence.':x.u===3&&x.n===1?'Write N for each non-integer. For integers, enter the opposite.':x.u===3&&x.n>=15&&x.n<=18?'Enter numbers only, separated by commas.':''
+let html=i<7?'':x.body.replaceAll('_',()=>{let a=x.a[k++],opts=a==='L'||a==='R'?['L','R']:a==='T'||a==='F'?['T','F']:['<','>','='].includes(a)&&x.u===0?['<','=','>']:['≠','='].includes(a)?['=','≠']:/^[ABC]$/.test(a)?['A','B','C']:null
+let label=' aria-label="Answer '+k+'"'
+return opts?'<select'+label+'><option value="">Choose</option>'+opts.map(v=>'<option value="'+v+'">'+({L:'Left',R:'Right',T:'True',F:'False'}[v]||v)+'</option>').join('')+'</select>':'<input autocomplete=off '+label+' style="'+(a.length>4||/[×^,]/.test(a)?'width:'+Math.min(36,Math.max(8,a.length+3))+'ch':'')+'">'})
+if(i<7){guide='';html=powerCard(x);migrate(x,s)}
+card.innerHTML='<div class=row><small>UNIT '+(x.u+1)+'　•　QUESTION '+x.n+' OF '+Q.filter(o=>o.u===x.u).length+'</small><button onclick="intro(Q[idx].u,idx)">Unit intro</button>'+calcBtn+'<select aria-label="Jump to question" onchange="go(+this.value)">'+Q.map((o,j)=>o.u===x.u?'<option value="'+j+'" '+(j===i?'selected':'')+'>Question '+o.n+(S[j]?.done?' ✓':'')+'</option>':'').join('')+'</select></div><h1>'+x.task+'</h1><p>'+guide+'</p><div class=math>'+(x.p===14&&x.n<=34?line(-10,10,0,0).split('<circle')[0]+'</svg>':'')+html+'</div><div id=msg role=status></div><details id=hint><summary>Show a hint</summary>'+x.tip+'</details><details '+(x.p===19&&x.n<=56?'open':'')+'><summary>Work area (optional)</summary>Use this space for rough calculations. Only the answer boxes above are checked.<textarea rows=5 aria-label="Working"></textarea></details><footer><button onclick="go(idx-1)" '+(!i?'disabled':'')+'>← Back</button><button class=go onclick="check()">Check answer</button><button onclick="'+(i===Q.length-1?'report()':'advance()')+'">'+(i===Q.length-1?'Results':'Next →')+'</button></footer>'
+fields().forEach((el,j)=>{el.value=s.v[j]||'';el.oninput=()=>{previewPower();s.v[j]=el.value;s.done=false;S.activity.at=Date.now();el.className='';msg.textContent='';tabs();shelfUpdate();persist()};el.onkeydown=e=>{if(e.key==='Enter'){if(fields()[j+1])fields()[j+1].focus();else check()}}})
+previewPower();let w=document.querySelector('textarea');w.value=s.work||'';w.oninput=()=>{s.work=w.value;persist()};hint.ontoggle=()=>{if(hint.open){s.hint=true;s.hintCount=(s.hintCount||0)+1;S.activity.at=Date.now();persist()}}
+if(s.done)msg.textContent='✓ Correct. Your work is saved.'
+persist();document.querySelector('.active').scrollIntoView({block:'nearest',inline:'nearest'});scrollTo(0,0)}
+function norm(t){return t.trim().toLowerCase().replace(/[−–]/g,'-').replace(/[x*]/g,'×').replace(/\s+/g,'').replace(/^\$/,'').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>'^'+'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))}
+function valid(x,raw){
+let v=raw.map(norm),a=x.a.map(norm)
+let ok=a.map((t,j)=>{let z=v[j]
+if(x.u===3&&x.n>=8&&x.n<=12)return /^[+-]?\d+$/.test(z)&&[+z> -2,+z< -5,+z> -3&&+z<2,+z> -4&&+z<3,+z< -4||+z>8][x.n-8]
+if(t.includes(','))return t===z.replace(/°c|m/g,'').replace(/(^|,)\+/g,'$1')
+if(t.includes('×')&&!t.includes('+'))return t.split('×').sort().join()===z.split('×').sort().join()
+if(!isNaN(t)){z=z.replace(/^(\d{1,3})(,\d{3})+$/g,m=>m.replaceAll(',',''));return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(z)&&+z===+t}
+return t===z})
+if(x.u===2&&[13,14].includes(x.n)){
+let row=x.n===13?[10,30,45]:[8,12,24],f=[],j=0,good=true
+for(let h=0;h<3;h++){
+let d=+v[j++];f.push(d)
+if(!Number.isInteger(d)||d<2||row.filter(z=>z%d===0).length<2)good=false
+row=row.map(z=>z%d===0?z/d:z)
+for(let z of row)if(+v[j++]!==z)good=false
+}
+if(good&&f.concat(row).sort().join()===v[j].split('×').sort().join())ok.fill(true,0,j+1)
+}
+if(x.u===1&&x.n>=19&&x.n<=24){let [l,r,b,c,d,e]=v.map(Number),good=v.length===8?l===b*c&&r===d*e:l===b&&r===c*d
+good=good&&v.slice(2,-2).sort().join()===a.slice(2,-2).sort().join();ok.fill(good,0,v.length-2)}
+return ok}
+function check(){
+let s=state(),x=Q[idx],els=fields(),raw=els.map(e=>e.value)
+if(raw.some(t=>!t.trim())){msg.textContent='Complete each field before checking.';els.find(e=>!e.value.trim()).focus();return}
+let before=+bar.value;let ok=valid(x,raw);s.v=raw;s.done=ok.every(Boolean);s.tries++;s.history??=[];s.history.push({at:Date.now(),answers:raw.slice(),correct:s.done,fields:ok.slice(),hint:!!s.hint});S.activity.at=Date.now();els.forEach((e,j)=>e.className=ok[j]?'ok':'bad')
+msg.textContent=s.done?'✓ Correct! '+(stats()[x.u][1]===stats()[x.u][2]?'Unit complete!':'Ready for the next question?'):'Check the highlighted fields. '+x.tip
+if(!s.done&&s.tries>=2){let b=document.createElement('button');b.textContent='See a correct answer';b.onclick=()=>{s.reveals=(s.reveals||0)+1;persist();msg.textContent='Example in field order · '+x.a.join('  |  ')};msg.append(' ',b)}
+tabs();shelfUpdate();persist();let c=+bar.value;if(c>before&&(c%8===0||c===Q.length)&&c>(S.rewardMax||0)){S.rewardMax=c;persist();win(c)}}
+function report(){pop.innerHTML='<button onclick="pop.close()">Close ×</button><h2>My results</h2>'+stats().map(([t,c,m])=>'<p>'+t+' · '+c+' / '+m+'</p>').join('')+'<button onclick="exportResults(S,&quot;csv&quot;)">Save results CSV</button> <button onclick="exportResults(S,&quot;json&quot;)">Save results JSON</button> <button onclick="pop.close();go(Math.max(0,Q.findIndex((x,i)=>!S[i]?.done)))">First unfinished question</button>';pop.showModal()}
+function escapeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function resultRows(data){return Q.map((x,i)=>{let r=data[i]||{},h=Array.isArray(r.history)?r.history:[],tries=Number(r.tries)||0;return {index:i,unit:units[x.u],question:x.n,task:x.task,answers:r.v||[],expected:x.a,correct:!!r.done,attempts:tries,recordedAttempts:h.length,incorrect:h.filter(a=>!a.correct).length,firstCorrect:tries===h.length&&h.length?h[0].correct:tries===1&&r.done?true:null,hint:!!r.hint,hintCount:r.hintCount??null,reveals:r.reveals||0,history:h,work:r.work||''}})}
+function metrics(rows){let attempted=rows.filter(r=>r.attempts>0||r.correct),correct=rows.filter(r=>r.correct).length,first=rows.filter(r=>r.firstCorrect!==null),attempts=rows.reduce((a,r)=>a+r.attempts,0),recorded=rows.reduce((a,r)=>a+r.recordedAttempts,0),wrong=rows.reduce((a,r)=>a+r.incorrect,0);return {total:rows.length,correct,attempted:attempted.length,accuracy:attempted.length?Math.round(100*correct/attempted.length):null,firstAccuracy:first.length?Math.round(100*first.filter(r=>r.firstCorrect).length/first.length):null,firstKnown:first.length,attempts,recorded,wrong,hinted:rows.filter(r=>r.hint).length}}
+function exportResults(data,format){let rows=resultRows(data),summary=metrics(rows),byUnit=units.map(unit=>({unit,...metrics(rows.filter(r=>r.unit===unit))}));let out;if(format==='json')out=JSON.stringify({exportedAt:new Date().toISOString(),summary,byUnit,activity:data.activity||null,questions:rows,originalProgress:data},null,2);else{let keys=Object.keys(rows[0]);let cell=v=>'"'+String(typeof v==='object'?JSON.stringify(v):v??'').replaceAll('"','""')+'"';out=[keys.join(','),...rows.map(r=>keys.map(k=>cell(r[k])).join(','))].join('\r\n')}let url=URL.createObjectURL(new Blob([out],{type:format==='json'?'application/json':'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='Number-Studio-results.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function downloadCSV(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['Unit,Question,Answers,Correct,Checks,Hint',...Q.map((x,i)=>{let s=S[i]||{};return [units[x.u],x.n,'"Answers: '+(s.v||[]).join(' | ').replaceAll('"','""')+'"',!!s.done,s.tries||0,!!s.hint].join(',')})].join('\n')],{type:'text/csv'}));a.download='Grade7-results.csv';a.click()}
+
+</script><style>
+.welcome{display:flex;align-items:center;gap:18px;background:linear-gradient(110deg,#160f3b,#5730ad);color:white;margin:12px 0;padding:15px;border-radius:14px}.welcome .pal{flex:none;width:80px}.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px}.goals div,.example{padding:15px;border-radius:12px;background:#dff4ff;font-weight:500;line-height:1.45}.goals div:nth-child(2){background:#ffeacb}.goals div:last-child{background:#dbfaec}.goals b,.example strong{display:block;font:bold 21px monospace;margin-bottom:7px}.example{margin-top:14px;background:#f1edff}.example strong{margin-top:8px;color:#542cb6}.calcBtn{background:#ffe070;border:2px solid #e7a812;color:#2d194a}#calc{position:fixed;inset: auto 12px 12px auto;margin:0;width:min(324px,94vw);background:#231750;color:white;border:2px solid #977aff;padding:14px;z-index:20;box-shadow:0 10px 60px #08042466;max-height:87vh;overflow:auto}#calc button{color:#241842;padding:9px;font-size:17px}#keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#keys button:nth-child(4n),#keys button:nth-child(-n+4){background:#b2edff}#keys button:last-child{background:#ffdb60}#screenMath{width:100%;text-align:right;color:#1c1940;font:24px monospace;margin:5px 0 10px}#trail{display:block;min-height:24px;margin-top:5px;overflow-wrap:anywhere;color:#acfff1}
+#teacherPanel{max-width:1200px;margin:20px auto;padding:20px;background:#fff;border-radius:16px;overflow:auto}#teacherPanel h2{margin:0;color:#4323a0}.liveTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.liveTiles div{background:#e9e4ff;padding:14px;border-radius:10px}.liveTiles strong{display:block;font-size:23px}.liveTiles div:nth-child(2n){background:#d8f7ee}#liveUnits{overflow:auto}#liveUnits table{width:100%;text-align:left}#liveUnits th,#liveUnits td{padding:9px;border-bottom:1px solid #ddd}#liveRows{max-height:550px;overflow:auto}#liveRows details{overflow-wrap:anywhere}#liveStatus{background:#e2f5ff;padding:12px;border-radius:10px}
+.practice{margin-top:16px;background:#fff0c5;border:3px solid #e7a812;border-radius:15px;padding:18px;color:#2d194a}.practice h2{margin:0 0 12px;font-size:24px}.practice strong{font-size:32px}.practice p{font-size:18px;line-height:1.5;margin:8px 0}.bigCalc{font-size:18px;padding:16px 20px;background:#ffce45}.practice #practiceStatus{font-weight:700}#bottom button{color:#29204c}#startUnit{font-size:18px;padding:14px 22px}</style>
+<dialog id=calc aria-label="Calculator"><div class=row>Calculator<button onclick="calc.close()">Close ×</button></div><output id=trail></output><input id=screenMath aria-label="Calculation" placeholder="0" oninput="evaluated=false" onkeydown="if(event.key==='Enter')press('=')"><div id=keys></div><p>For 3⁴ press 3, xʸ, 4, =. For √64 press 64, √x.</p></dialog>
+<script>
+document.getElementById('keys').innerHTML='C ⌫ ( ) x² √x xʸ ÷ 7 8 9 × 4 5 6 − 1 2 3 + 0 . ± ='.split(' ').map(k=>'<button onclick="press(this.textContent)">'+k+'</button>').join('')
+</script>
+<script type=module>
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'
+import {getAuth,signInWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'
+import {getFirestore,doc,onSnapshot,setDoc} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js'
+const app=initializeApp({apiKey:"AIzaSyC7y-jx-LMOJyjtbLHuChc3yEGZXlQrtZ8",authDomain:"live-learning-with-laura.firebaseapp.com",projectId:"live-learning-with-laura",storageBucket:"live-learning-with-laura.firebasestorage.app",messagingSenderId:"846701984036",appId:"1:846701984036:web:0447c64aef753c1c1e1bb1"}),auth=getAuth(app),db=getFirestore(app),uid='9MYXv25SULNrhH7QNoYchXLulzI2',email='robertp@students.learningwithlaura.invalid',ref=doc(db,'students',uid,'lessons','number-studio-7','responses','current'),key='ns7-'+uid
+const $=id=>document.getElementById(id)
+let stop,seq=0,timer,last='',ready=false,teacherMode=false,latest=null,latestStamp=0,liveError='',heartbeat
+function renderLive(){if(!teacherMode)return;let status=$('liveStatus');$('csvTeacher').disabled=$('jsonTeacher').disabled=latest===null;if(latest===null){status.textContent=liveError||'Waiting for the first server snapshot…';return}let a=latest.activity||{},x=Q[a.question??latest.last],age=latestStamp?Math.max(0,Math.floor((Date.now()-latestStamp)/1000)):null;status.textContent=(liveError?liveError+' · ':'')+(x?units[x.u]+' · '+(a.kind==='intro'?'Unit introduction':'Question '+x.n+' · '+x.task):'No saved activity yet')+' · '+(age===null?'No save timestamp':'Last sync '+age+' seconds ago');let rows=resultRows(latest),m=metrics(rows),pct=v=>v===null?'—':v+'%';$('liveSummary').innerHTML='<div class="liveTiles">'+[['Progress',m.correct+' / '+m.total],['Current accuracy',pct(m.accuracy)],['First-check accuracy',pct(m.firstAccuracy)+' ('+m.firstKnown+' known)'],['Total checks',m.attempts],['Recorded incorrect checks',m.wrong],['Questions with hints',m.hinted]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div><p>Accuracy = currently correct ÷ attempted questions. Historical incorrect checks and first-check results may be incomplete for work saved before this update.</p>';$('liveUnits').innerHTML='<table><thead><tr><th>Unit</th><th>Progress</th><th>Accuracy</th><th>First check</th><th>Checks</th><th>Incorrect*</th><th>Hints</th></tr></thead><tbody>'+units.map(unit=>{let m=metrics(rows.filter(r=>r.unit===unit));return '<tr>'+[unit,m.correct+'/'+m.total,pct(m.accuracy),pct(m.firstAccuracy),m.attempts,m.wrong,m.hinted].map(v=>'<td>'+escapeText(v)+'</td>').join('')+'</tr>'}).join('')+'</tbody></table>';let opened=new Set([...$('liveRows').querySelectorAll('details[open]')].map(e=>e.dataset.index));$('liveRows').innerHTML=rows.filter(r=>r.attempts||r.answers.some(Boolean)||r.hint||r.index===(a.question??latest.last)).map(r=>'<details data-index="'+r.index+'" '+(opened.has(String(r.index))?'open':'')+'><summary>'+escapeText(r.unit)+' · Q'+r.question+' · '+(r.correct?'Correct':r.attempts?'Needs review / edited':'In progress')+' · '+r.attempts+' checks</summary><p>'+escapeText(r.task)+'</p><p>Current: '+escapeText(r.answers.join(' | '))+'<br>Expected: '+escapeText(r.expected.join(' | '))+'<br>Hints: '+(r.hintCount??(r.hint?'Used (count unknown)':0))+' · Answer reveals: '+r.reveals+'</p>'+r.history.map((h,i)=>'<p>Check '+(i+1)+' · '+(h.correct?'Correct':'Incorrect')+' · '+escapeText(h.answers.join(' | '))+' · '+escapeText(new Date(h.at).toLocaleString())+'</p>').join('')+'</details>').join('')||'<p>No answers yet.</p>'}
+$('previewToggle').onclick=()=>{let open=$('lessonMain').hidden;$('lessonMain').hidden=!open;$('previewToggle').textContent=open?'Hide teacher preview':'Open teacher preview';$('sync').textContent=open?'Teacher preview · Never saved to Robert':'Teacher · Read-only live monitoring'}
+$('csvTeacher').onclick=()=>{if(teacherMode&&latest!==null)exportResults(latest,'csv')};$('jsonTeacher').onclick=()=>{if(teacherMode&&latest!==null)exportResults(latest,'json')};
+$('err').textContent=''
+$('student').onsubmit=async e=>{e.preventDefault();let name=$('un').value.trim().toLowerCase();if(name===email.split('@')[0])name=email
+try{if(name!==email)throw Error();await signInWithEmailAndPassword(auth,name,$('pw').value);$('pw').value=''}catch{$('err').textContent='Check your lesson username and password and try again.'}}
+$('teach').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=> $('err').textContent='Google sign-in did not finish. Please try again.')
+$('logout').onclick=async()=>{calc.close();if(timer){clearTimeout(timer);timer=null;await write()}await signOut(auth)}
+function cache(o){try{localStorage.setItem(key,JSON.stringify(o))}catch{}}
+function local(){try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}}
+async function write(){timer=null;if(teacherMode||auth.currentUser?.uid!==uid)return;let data=JSON.parse(JSON.stringify(S)),stamp=Date.now(),ticket=++seq
+try{let payload={answers:{studio:data},updatedAt:stamp}
+await setDoc(ref,{...payload,position:idx})
+if(ticket===seq&&JSON.stringify(S)===JSON.stringify(data)){cache({data,stamp});$('sync').textContent='Saved to Firebase'}
+}catch{$('sync').textContent='Firebase save failed. Check your connection.'}}
+function queue(){if(teacherMode||auth.currentUser?.uid!==uid)return;let raw=JSON.stringify(S);if(raw===last)return;last=raw;cache({data:S,stamp:Date.now(),pending:true});$('sync').textContent='Saving…';clearTimeout(timer);timer=setTimeout(write,450)}
+function show(data){S=structuredClone(data||{});Q.slice(0,7).forEach((x,j)=>{if(S[j])migrate(x,S[j])});S.rewardMax=Math.max(S.rewardMax||0,Q.filter((x,i)=>S[i]?.done).length);$('login').hidden=true;$('appbox').hidden=false;idx=0;if(!Number.isInteger(S.last))intro(0);else if(S.activity?.kind==='intro'&&units[S.activity.unit])intro(S.activity.unit,S.last);else go(Math.min(Q.length-1,Math.max(0,Number.isSafeInteger(S.last)?S.last:0)))}
+onAuthStateChanged(auth,user=>{
+stop?.();clearInterval(heartbeat);clearTimeout(timer);timer=null;seq++;ready=false;teacherMode=false;latest=null;latestStamp=0;liveError='';$('teacherPanel').hidden=true;$('lessonMain').hidden=false;$('resetPreview').hidden=true;saveNow=()=>{};S={};$('appbox').hidden=true;$('login').hidden=false
+if(!user){$('err').textContent='';return}
+let teacher=user.emailVerified&&user.email?.toLowerCase()==='laurademe6@gmail.com'&&user.providerData.some(p=>p.providerId==='google.com')
+if(!teacher&&(user.uid!==uid||user.email?.toLowerCase()!==email)){$('err').textContent='This lesson is assigned to another account.';signOut(auth);return}
+$('err').textContent='Loading your lesson…'
+teacherMode=teacher
+if(teacher){show({});$('sync').textContent='Teacher · Read-only live monitoring';$('teacherPanel').hidden=false;$('lessonMain').hidden=true;$('resetPreview').hidden=false;$('previewToggle').textContent='Open teacher preview';renderLive();heartbeat=setInterval(renderLive,5000)}
+stop=onSnapshot(ref,{includeMetadataChanges:true},snap=>{
+if(snap.metadata.fromCache)return
+let r=snap.data()||{};latest=r.answers?.studio||{};latestStamp=r.updatedAt||0;liveError=''
+if(teacher){renderLive();return}if(ready)return
+ready=true;let c=local(),use=c.pending&&c.stamp>(r.updatedAt||0)
+show(use?c.data:latest);last=use?'':JSON.stringify(S);saveNow=queue;$('sync').textContent='Firebase connected';if(use)queue();heartbeat=setInterval(()=>{if(!document.hidden&&ready&&auth.currentUser?.uid===uid){S.activity??={kind:'question',unit:Q[idx].u,question:idx};S.activity.seen=Date.now();queue()}},30000)
+},()=>{if(!teacher){show(local().data);saveNow=()=>cache({data:S,stamp:Date.now(),pending:true})}
+if(teacher){liveError='Firebase read failed. Last received data may be stale.';renderLive()}
+$('sync').textContent=teacher?'Teacher preview · Student progress unavailable':'Firebase unavailable · Working on this device only'})
+})
+</script></html>
