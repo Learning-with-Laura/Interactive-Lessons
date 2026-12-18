@@ -1201,10 +1201,10 @@ export const departments = [
         "k": 1
       }
     ],
-    "example": "A fictional child grows from 130 cm to 134 cm. Difference = 4 cm.",
+    "example": "Aisha grows from 130 cm to 134 cm. Difference = 4 cm.",
     "worked": "134 − 130 = 4 cm",
     "math": {
-      "p": "A fictional child measures 142 cm then 146 cm. How much growth is recorded?",
+      "p": "Oliver is measured at 142 cm and later at 146 cm. How much growth is recorded?",
       "answer": 4,
       "unit": "cm"
     },
@@ -1296,10 +1296,10 @@ export const departments = [
         "k": 0
       }
     ],
-    "example": "A fictional schedule has 20 minutes walking and 15 minutes cycling. Total = 35 minutes.",
+    "example": "Nadia’s activity schedule has 20 minutes walking and 15 minutes cycling. Total = 35 minutes.",
     "worked": "20 + 15 = 35 minutes",
     "math": {
-      "p": "A fictional schedule has 25 minutes walking and 18 minutes cycling. How many total minutes?",
+      "p": "Ravi’s activity schedule has 25 minutes walking and 18 minutes cycling. How many total minutes?",
       "answer": 43,
       "unit": "minutes"
     },
@@ -1314,7 +1314,7 @@ export const departments = [
       ]
     },
     "case": {
-      "p": "A fictional patient has several concerns. What should a clinician do before drawing a conclusion?",
+      "p": "Lena has several concerns. What should a clinician do before drawing a conclusion?",
       "o": [
         "Choose the fastest explanation",
         "Gather more information",
@@ -1334,7 +1334,7 @@ export const departments = [
     "topic": "Systems working together",
     "reward": "Medical case file",
     "hook": "How do body systems work together when someone exercises?",
-    "teach": "Emergency physicians assess urgent health concerns and work with other professionals. In our fictional cases, focus on body system connections, not diagnosing real people. During exercise, lungs bring oxygen in, blood carries oxygen, muscles use it and the nervous system coordinates movement. The body adjusts as needs change. Evidence and careful communication help professionals decide what information is needed.",
+    "teach": "Emergency physicians assess urgent health concerns and work with other professionals. In our cases, focus on body system connections, not diagnosing real people. During exercise, lungs bring oxygen in, blood carries oxygen, muscles use it and the nervous system coordinates movement. The body adjusts as needs change. Evidence and careful communication help professionals decide what information is needed.",
     "vocab": [
       [
         "urgent",
@@ -1391,10 +1391,10 @@ export const departments = [
         "k": 3
       }
     ],
-    "example": "A fictional pulse is 80 bpm at rest and 120 bpm after activity. Increase = 120 − 80 = 40 bpm.",
+    "example": "Sofia’s pulse is 80 bpm at rest and 120 bpm after activity. Increase = 120 − 80 = 40 bpm.",
     "worked": "120 − 80 = 40 bpm",
     "math": {
-      "p": "A fictional pulse is 76 bpm at rest and 136 bpm after activity. What is the increase?",
+      "p": "Ethan’s pulse is 76 bpm at rest and 136 bpm after activity. What is the increase?",
       "answer": 60,
       "unit": "bpm"
     },
@@ -1410,7 +1410,7 @@ export const departments = [
       ]
     },
     "case": {
-      "p": "A fictional athlete is breathing faster after exercise. Which explanation uses the evidence?",
+      "p": "Daniel is breathing faster after exercise. Which explanation uses the evidence?",
       "o": [
         "Working muscles need more oxygen and produce more carbon dioxide",
         "The athlete must have a serious disease",
