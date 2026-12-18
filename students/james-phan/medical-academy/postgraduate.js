@@ -1,11 +1,11 @@
-// Fictional postgraduate educational simulations. No real patient care instructions.
+// fictional postgraduate educational simulations. No real patient care instructions.
 const topics=[
   {
     "wing": "Cardiology",
     "department": 2,
     "name": "Heart electrical conduction",
     "science": "The sinoatrial node initiates most normal heartbeats; electrical signals travel through conducting tissue to coordinate contraction.",
-    "patient": "The rhythm is irregular on a fictional monitor.",
+    "patient": "The rhythm is irregular on a monitor.",
     "test": "Electrocardiogram",
     "purpose": "records electrical timing",
     "result": "The simulated tracing shows uneven intervals.",
@@ -31,7 +31,7 @@ const topics=[
     "department": 2,
     "name": "Coronary circulation",
     "science": "Coronary arteries supply oxygen-rich blood to heart muscle; narrowed vessels can limit that supply.",
-    "patient": "A fictional adult reports chest discomfort on exertion.",
+    "patient": "Fatima reports chest discomfort on exertion.",
     "test": "Clinician-led cardiac assessment",
     "purpose": "assesses symptoms and circulation safely",
     "result": "The teaching file suggests a need for further cardiac investigation.",
@@ -47,7 +47,7 @@ const topics=[
     "patient": "A family asks about a heart murmur in a child.",
     "test": "Echocardiography",
     "purpose": "visualizes chambers and blood flow",
-    "result": "A fictional structural difference is identified.",
+    "result": "A structural difference is identified.",
     "care": "A paediatric cardiology team explains significance and monitoring.",
     "claim": "All heart murmurs indicate a dangerous defect.",
     "visual": "ultrasound"
@@ -70,7 +70,7 @@ const topics=[
     "department": 3,
     "name": "Alveolar diffusion",
     "science": "Oxygen and carbon dioxide diffuse across thin alveolar and capillary walls; surface area and concentration gradients matter.",
-    "patient": "A fictional patient has difficulty exchanging gases.",
+    "patient": "Tariq has difficulty exchanging gases.",
     "test": "Lung function assessment",
     "purpose": "investigates breathing and gas transfer",
     "result": "A simulated diffusion measure is reduced.",
@@ -86,7 +86,7 @@ const topics=[
     "patient": "A patient reports persistent breathlessness.",
     "test": "Pulmonary function testing",
     "purpose": "compares airflow and lung volume",
-    "result": "The fictional pattern shows limited airflow.",
+    "result": "The pattern shows limited airflow.",
     "care": "The team interprets the results alongside history and examination.",
     "claim": "All reduced lung-function readings have the same cause.",
     "visual": "spiro"
@@ -96,7 +96,7 @@ const topics=[
     "department": 3,
     "name": "Pleural space",
     "science": "The pleura surround the lungs; air or fluid in the space can affect expansion.",
-    "patient": "A fictional patient develops sudden breathing difficulty.",
+    "patient": "Hannah develops sudden breathing difficulty.",
     "test": "Urgent clinical and imaging assessment",
     "purpose": "evaluates lung expansion and serious causes",
     "result": "The simulated imaging shows a pleural abnormality.",
@@ -125,7 +125,7 @@ const topics=[
     "patient": "A family asks why different breathing-support devices exist.",
     "test": "Respiratory team assessment",
     "purpose": "determines the kind of support needed",
-    "result": "The fictional team identifies a need for assisted ventilation.",
+    "result": "The team identifies a need for assisted ventilation.",
     "care": "Qualified staff select, monitor and adjust support.",
     "claim": "All breathing equipment performs the same function.",
     "visual": "exam"
@@ -138,7 +138,7 @@ const topics=[
     "patient": "A patient notices numbness in one hand.",
     "test": "Neurological examination",
     "purpose": "compares sensation and function",
-    "result": "The fictional findings indicate a sensory pathway difference.",
+    "result": "The findings indicate a sensory pathway difference.",
     "care": "The team investigates the location and cause.",
     "claim": "Numbness always means the brain itself is damaged.",
     "visual": "reflex"
@@ -151,7 +151,7 @@ const topics=[
     "patient": "A patient has difficulty lifting one foot.",
     "test": "Strength and neurological assessment",
     "purpose": "compares movement and motor function",
-    "result": "A fictional weakness pattern is recorded.",
+    "result": "A weakness pattern is recorded.",
     "care": "Neurology and rehabilitation evaluate the cause and support function.",
     "claim": "Muscle weakness always starts inside the muscle.",
     "visual": "reflex"
@@ -177,7 +177,7 @@ const topics=[
     "patient": "A patient is practising a skill during rehabilitation.",
     "test": "Functional progress assessment",
     "purpose": "tracks changes in everyday abilities",
-    "result": "The fictional patient improves at a repeated task.",
+    "result": "The patient improves at a repeated task.",
     "care": "The rehabilitation team adjusts goals and supports practice.",
     "claim": "Every injured nerve regrows fully after practice.",
     "visual": "reflex"
@@ -203,7 +203,7 @@ const topics=[
     "patient": "A patient has protein detected in urine.",
     "test": "Urine protein and kidney function tests",
     "purpose": "assess filtration and possible kidney damage",
-    "result": "The fictional urine result contains increased protein.",
+    "result": "The urine result contains increased protein.",
     "care": "Nephrology investigates persistence and cause.",
     "claim": "Healthy glomeruli normally release all blood proteins into urine.",
     "visual": "kidney"
@@ -255,7 +255,7 @@ const topics=[
     "patient": "A patient asks why glucose changes after meals.",
     "test": "Glucose monitoring",
     "purpose": "shows glucose patterns over time",
-    "result": "Fictional readings rise after food and return toward baseline.",
+    "result": "Readings rise after food and return toward baseline.",
     "care": "The team explains individual monitoring and care.",
     "claim": "Glucose should never change during the day.",
     "visual": "bloodfield"
@@ -281,7 +281,7 @@ const topics=[
     "patient": "A family asks about inherited risk.",
     "test": "Genetic counselling",
     "purpose": "explains inheritance and appropriate testing",
-    "result": "The fictional pedigree fits a recessive pattern.",
+    "result": "The pedigree fits a recessive pattern.",
     "care": "A genetic counsellor explains probabilities without predicting an individual outcome.",
     "claim": "A 25 percent probability guarantees one affected child in every four births.",
     "visual": "lab"
@@ -294,7 +294,7 @@ const topics=[
     "patient": "A family asks about a chromosome report.",
     "test": "Chromosome analysis",
     "purpose": "examines chromosome number or structure",
-    "result": "A fictional report describes a chromosome difference.",
+    "result": "A report describes a chromosome difference.",
     "care": "Specialists discuss individual needs respectfully and without assumptions.",
     "claim": "A chromosome report describes every ability of a person.",
     "visual": "lab"
@@ -317,7 +317,7 @@ const topics=[
     "department": 1,
     "name": "Blood group compatibility",
     "science": "Red cells carry surface markers; immune reactions can occur when blood is incompatible.",
-    "patient": "A fictional laboratory prepares a transfusion teaching file.",
+    "patient": "A laboratory prepares a transfusion teaching file.",
     "test": "Blood typing and compatibility testing",
     "purpose": "checks relevant blood markers and reactions",
     "result": "The model identifies a compatible sample.",
@@ -346,7 +346,7 @@ const topics=[
     "patient": "A patient has persistent joint inflammation.",
     "test": "Specialist immune and joint assessment",
     "purpose": "investigates patterns of inflammation",
-    "result": "The fictional file supports further autoimmune evaluation.",
+    "result": "The file supports further autoimmune evaluation.",
     "care": "The specialist considers diagnosis, treatment and function.",
     "claim": "All inflammation means an infection is present.",
     "visual": "jointDiagram"
@@ -369,7 +369,7 @@ const topics=[
     "department": 11,
     "name": "Transmission chains",
     "science": "Pathogens spread through different routes; infection prevention depends on the route, context and evidence.",
-    "patient": "A fictional ward reports several similar infections.",
+    "patient": "A ward reports several similar infections.",
     "test": "Epidemiological investigation",
     "purpose": "examines timing and possible shared exposures",
     "result": "The model suggests a common exposure needing investigation.",
@@ -398,7 +398,7 @@ const topics=[
     "patient": "A clinician needs to assess a possible bone injury.",
     "test": "Radiography",
     "purpose": "shows differences in X-ray absorption",
-    "result": "The fictional image report describes a bone finding.",
+    "result": "The image report describes a bone finding.",
     "care": "Qualified staff interpret images with examination findings.",
     "claim": "X-rays are the best test for every soft tissue problem.",
     "visual": "knee"
@@ -421,7 +421,7 @@ const topics=[
     "department": 8,
     "name": "Ultrasound and Doppler",
     "science": "Ultrasound uses reflected sound waves; Doppler techniques can estimate motion such as blood flow.",
-    "patient": "A fictional patient needs a blood-flow assessment.",
+    "patient": "Ben needs a blood-flow assessment.",
     "test": "Doppler ultrasound",
     "purpose": "examines movement of blood using sound",
     "result": "A model shows different flow speeds.",
@@ -437,7 +437,7 @@ const topics=[
     "patient": "A patient asks how a surgical incision heals.",
     "test": "Clinician wound assessment",
     "purpose": "monitors healing and warning signs",
-    "result": "The fictional follow-up shows orderly healing.",
+    "result": "The follow-up shows orderly healing.",
     "care": "The care team explains recovery and when to seek help.",
     "claim": "All wounds heal at the same speed.",
     "visual": "skin"
@@ -476,7 +476,7 @@ const topics=[
     "patient": "A patient asks why medicines remain in the body for different times.",
     "test": "Pharmacokinetic model",
     "purpose": "tracks changes in model concentration",
-    "result": "The fictional concentration decreases over time.",
+    "result": "The concentration decreases over time.",
     "care": "Qualified professionals consider individual factors when managing medicines.",
     "claim": "Every medicine leaves the body instantly after use.",
     "visual": "lab"
@@ -486,7 +486,7 @@ const topics=[
     "department": 12,
     "name": "Randomized trials",
     "science": "Random assignment helps reduce systematic differences between groups; comparison groups help evaluate effects.",
-    "patient": "Researchers compare two fictional interventions.",
+    "patient": "Researchers compare two interventions.",
     "test": "Controlled study design",
     "purpose": "reduces bias and compares outcomes",
     "result": "The groups show different simulated outcomes.",
@@ -499,7 +499,7 @@ const topics=[
     "department": 12,
     "name": "Screening accuracy",
     "science": "Screening can produce true and false results; its usefulness depends on the test and population.",
-    "patient": "A team evaluates a fictional screening tool.",
+    "patient": "A team evaluates a screening tool.",
     "test": "Outcome classification table",
     "purpose": "compares test results with reference outcomes",
     "result": "Some positive results are false positives.",
@@ -541,7 +541,7 @@ const topics=[
     "patient": "A patient wants easier access to school activities.",
     "test": "Occupational therapy assessment",
     "purpose": "identifies functional barriers and user preferences",
-    "result": "The fictional user prefers a different control layout.",
+    "result": "The user prefers a different control layout.",
     "care": "The team designs with the user and checks usability.",
     "claim": "The most expensive device is always the best device.",
     "visual": "exam"
@@ -554,7 +554,7 @@ const topics=[
     "patient": "A family asks about a child's developmental progress.",
     "test": "Developmental assessment",
     "purpose": "examines patterns across abilities and contexts",
-    "result": "The fictional team identifies a support need.",
+    "result": "The team identifies a support need.",
     "care": "Paediatric specialists work with family and educators.",
     "claim": "All children reach every milestone on the same date.",
     "visual": "exam"
@@ -567,7 +567,7 @@ const topics=[
     "patient": "An older adult wants to maintain everyday independence.",
     "test": "Functional and wellbeing assessment",
     "purpose": "identifies strengths and support needs",
-    "result": "The fictional patient benefits from environmental changes.",
+    "result": "The patient benefits from environmental changes.",
     "care": "The team collaborates on meaningful goals.",
     "claim": "Age alone determines a person's abilities.",
     "visual": "exam"
@@ -580,7 +580,7 @@ const topics=[
     "patient": "A patient reports persistent pain despite an inconclusive image.",
     "test": "Multidisciplinary pain assessment",
     "purpose": "explores function, symptoms and context",
-    "result": "The fictional assessment identifies several contributing factors.",
+    "result": "The assessment identifies several contributing factors.",
     "care": "The team develops individualized support and monitors function.",
     "claim": "Pain that is not visible on an image is imaginary.",
     "visual": "reflex"
@@ -593,7 +593,7 @@ const topics=[
     "patient": "A community has difficulty reaching a clinic.",
     "test": "Community needs assessment",
     "purpose": "identifies access barriers with community input",
-    "result": "The fictional survey reports transportation barriers.",
+    "result": "The survey reports transportation barriers.",
     "care": "The team designs accessible services with community members.",
     "claim": "Providing identical services always guarantees equal access.",
     "visual": "exam"
@@ -603,10 +603,10 @@ const topics=[
     "department": 11,
     "name": "Clean water and sanitation",
     "science": "Safe water and sanitation can prevent many waterborne infections; monitoring and infrastructure both matter.",
-    "patient": "A fictional community reports gastrointestinal illness.",
+    "patient": "A community reports gastrointestinal illness.",
     "test": "Water quality and outbreak investigation",
     "purpose": "examines possible contamination and illness patterns",
-    "result": "The fictional investigation identifies a water-quality concern.",
+    "result": "The investigation identifies a water-quality concern.",
     "care": "Public health and community partners evaluate safe solutions.",
     "claim": "Clear-looking water is always safe to drink.",
     "visual": "lab"
@@ -616,7 +616,7 @@ const topics=[
     "department": 14,
     "name": "Disaster preparedness",
     "science": "Preparedness involves communication, accessible plans, supplies and coordination with qualified responders.",
-    "patient": "A teaching hospital is preparing for a fictional power outage.",
+    "patient": "A teaching hospital is preparing for a power outage.",
     "test": "Emergency readiness review",
     "purpose": "identifies dependencies and communication needs",
     "result": "A simulation reveals a communication gap.",
@@ -642,10 +642,10 @@ const topics=[
     "department": 12,
     "name": "Medical innovation and ethical leadership",
     "science": "Useful innovation combines evidence, safety, accessibility, consent, privacy and the voices of affected people.",
-    "patient": "A hospital considers a fictional new technology.",
+    "patient": "A hospital considers a new technology.",
     "test": "Ethical and effectiveness review",
     "purpose": "evaluates risks, benefits and user needs",
-    "result": "The fictional review finds both potential benefits and unresolved questions.",
+    "result": "The review finds both potential benefits and unresolved questions.",
     "care": "The team proceeds only with suitable oversight and evidence.",
     "claim": "New technology is automatically better than established care.",
     "visual": "lab"
@@ -670,12 +670,12 @@ case 2:teach+=" "+t.test+" "+t.purpose+". The report must be interpreted in cont
 case 3:teach+=" The following counts are simulated samples from a classroom model, not diagnostic measurements.";qs=[{title:"Data comparison",prompt:"Compare model C with model A. How many more units are recorded?",answer:c-a,unit:"model units",teach:"Subtract the smaller value from the larger value; explain the comparison.",graph:{labels:["Model A","Model B","Model C"],values:[a,b,c]}},{title:"Calculate the mean",prompt:"Calculate the mean of the three model readings to one decimal place.",answer:Math.round((a+b+c)/3*10)/10,unit:"model units",teach:"Add all three readings and divide by three.",graph:{labels:["Model A","Model B","Model C"],values:[a,b,c]}},write("Evidence limitation","Why does this model not establish a real clinical diagnosis or prove a cause?","The model is limited because","Distinguish illustrative counts from clinical evidence.",12)];break;
 case 4:teach+=" Simulated care after qualified assessment: "+t.care;qs=[choice("Care science","What is the relevant supervised care approach?",t.care,alt(i,"care"),"Qualified professionals individualize care."),write("Explain the goal","Explain how the proposed approach relates to the scientific mechanism and what the team could monitor.","The goal of this care is","Connect "+t.science+" to "+t.care,15)];break;
 case 5:history=t.patient;teach="Worked example from the supervising team: "+t.science+" We ask about the concern, then consider "+t.test+" because it "+t.purpose+". We do not infer a diagnosis from one observation.";progressive=true;qs=[choice("Interview reasoning","How should the trainee begin?","Listen to the concern and ask relevant follow-up questions",["Order every test without a history","Assume the first explanation is correct","Choose treatment before examining evidence"],"Listen and ask before making decisions."),choice("Choose the test","Which test best addresses the teaching question?",t.test,alt(i,"test"),t.purpose,{reveal:"Simulated report: "+t.result}),write("Modelled explanation","Explain what the result adds and why the supervising team must interpret it.","This result adds information because","Use "+t.result+" with appropriate uncertainty.",12)];break;
-case 6:history=t.patient;teach="Apply the earlier mechanism, investigation and care lessons. The supervising team reveals findings after your decisions.";progressive=true;qs=[choice("Investigation decision","Which assessment is best supported by the teaching concern?",t.test,alt(i,"test"),"Compare the concern with what the test measures."),choice("Justify the decision","Why would the team request this assessment?",t.purpose,alt(i,"purpose"),"Relevant evidence supports clinical reasoning.",{reveal:t.result}),choice("Plan qualified care","Which team plan best fits the reviewed findings?",t.care,alt(i,"care"),"Clinical decisions remain supervised."),write("Clinical handover","Summarize the concern, the assessment, one finding and an appropriate supervised next step.","I would report to the supervising clinician that","Use the fictional result and avoid unsupported conclusions.",18)];break;
+case 6:history=t.patient;teach="Apply the earlier mechanism, investigation and care lessons. The supervising team reveals findings after your decisions.";progressive=true;qs=[choice("Investigation decision","Which assessment is best supported by the teaching concern?",t.test,alt(i,"test"),"Compare the concern with what the test measures."),choice("Justify the decision","Why would the team request this assessment?",t.purpose,alt(i,"purpose"),"Relevant evidence supports clinical reasoning.",{reveal:t.result}),choice("Plan qualified care","Which team plan best fits the reviewed findings?",t.care,alt(i,"care"),"Clinical decisions remain supervised."),write("Clinical handover","Summarize the concern, the assessment, one finding and an appropriate supervised next step.","I would report to the supervising clinician that","Use the result and avoid unsupported conclusions.",18)];break;
 case 7:teach+=" Research compares evidence fairly; a model cannot establish effectiveness in real patients.";qs=[choice("Challenge the claim","Which explanation corrects this claim: “"+t.claim+"”?",t.science,alt(i,"science"),"Separate evidence from overgeneralization."),write("Design a study","Propose a safe classroom model to investigate this concept. Name a comparison, a controlled variable and a limitation.","To investigate this fairly,","Use the science mechanism, fair comparison and limitation.",18)];break;
-case 8:history=t.patient;teach+=" The team must explain uncertainty, seek appropriate consent and adapt communication to the patient's needs.";qs=[write("Patient conversation","Explain "+t.name+" to the fictional patient in everyday language. Ask a question to check understanding.","I would explain that","Avoid jargon; connect the mechanism to the concern.",15),write("Team communication","Explain the role of an appropriate specialist and another team member in this file.","I would work with","Use "+t.test+" and "+t.care+" to justify team roles.",15)];break;
+case 8:history=t.patient;teach+=" The team must explain uncertainty, seek appropriate consent and adapt communication to the patient's needs.";qs=[write("Patient conversation","Explain "+t.name+" to the patient in everyday language. Ask a question to check understanding.","I would explain that","Avoid jargon; connect the mechanism to the concern.",15),write("Team communication","Explain the role of an appropriate specialist and another team member in this file.","I would work with","Use "+t.test+" and "+t.care+" to justify team roles.",15)];break;
 case 9:history=t.patient;teach="Specialty conference: synthesize your earlier learning. The findings appear when you select a relevant investigation.";progressive=true;qs=[choice("Select evidence","Which investigation best addresses this file?",t.test,alt(i,"test"),"Select a test based on purpose.",{reveal:t.result}),choice("Review the plan","Which supervised plan is most appropriate in this teaching file?",t.care,alt(i,"care"),"Connect the plan to the evidence."),write("Conference presentation","Present the mechanism, assessment rationale, findings, care goal and one limitation.","My conference presentation explains","Use the specific mechanism, "+t.result+" and "+t.care+".",25)];break;
 }
-out.push({id:329+out.length,department:t.department,specialty:t.wing,phase:t.wing,title:t.name+" · "+stages[stage],teach,history,visual:t.visual,progressive,patient:progressive?"Fictional teaching patient":undefined,labels:["A","B","C"],values:[a,b,c],unit:"model units",questions:qs.map((q,j)=>{if(!q.options)return q;let shift=(n*7+j*3)%q.options.length;return {...q,options:[...q.options.slice(shift),...q.options.slice(0,shift)]}})});
+out.push({id:329+out.length,department:t.department,specialty:t.wing,phase:t.wing,title:t.name+" · "+stages[stage],teach,history,visual:t.visual,progressive,patient:progressive?"Case patient":undefined,labels:["A","B","C"],values:[a,b,c],unit:"model units",questions:qs.map((q,j)=>{if(!q.options)return q;let shift=(n*7+j*3)%q.options.length;return {...q,options:[...q.options.slice(shift),...q.options.slice(0,shift)]}})});
 }
 }
 }
