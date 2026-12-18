@@ -1,4 +1,4 @@
-// Fictional educational simulations; not clinical diagnosis or treatment.
+// fictional educational simulations; not clinical diagnosis or treatment.
 export const advancedCases = [
   {
     "id": 1,
@@ -84,7 +84,7 @@ export const advancedCases = [
     "id": 5,
     "department": 2,
     "title": "Comparing exercise recovery",
-    "teach": "A recovery curve describes how a measurement changes after exercise. Comparable workloads, measurement intervals and resting conditions help make a fair comparison. These fictional observations cannot diagnose health.",
+    "teach": "A recovery curve describes how a measurement changes after exercise. Comparable workloads, measurement intervals and resting conditions help make a fair comparison. These model observations cannot diagnose health.",
     "labels": [
       "Minute 1",
       "Minute 3",
@@ -275,9 +275,9 @@ export const advancedCases = [
       500,
       350
     ],
-    "unit": "mL fictional urine output",
+    "unit": "mL urine output",
     "claim": "Urine is the only way water leaves the body.",
-    "investigation": "Design a fictional water-balance record that accounts for more than urine, and identify information missing from the table.",
+    "investigation": "Design a water-balance record that accounts for more than urine, and identify information missing from the table.",
     "audience": "A student interpreting a water-balance chart"
   },
   {
@@ -477,7 +477,7 @@ export const advancedCases = [
     ],
     "unit": "model details counted",
     "claim": "The picture with the most visible details is always the best image for every question.",
-    "investigation": "Describe why image quality depends on the question and propose a scoring method for a fictional image comparison.",
+    "investigation": "Describe why image quality depends on the question and propose a scoring method for an image comparison.",
     "audience": "A science fair visitor comparing imaging models"
   },
   {
@@ -637,13 +637,13 @@ export const advancedCases = [
     ],
     "unit": "model residue units",
     "claim": "If no glitter is visible, there can never be any germs left.",
-    "investigation": "Design a fair comparison of fictional washing methods without growing or handling microorganisms.",
+    "investigation": "Design a fair comparison of washing methods without growing or handling microorganisms.",
     "audience": "A student planning a classroom demonstration"
   },
   {
     "id": 33,
     "department": 11,
-    "title": "A fictional school outbreak chart",
+    "title": "A school outbreak chart",
     "teach": "A chart of reported illness counts can reveal a time pattern, but counts alone cannot identify a cause. Reporting, testing, attendance and other factors may influence the numbers. Real outbreak investigations are conducted by qualified professionals.",
     "labels": [
       "Week 1",
@@ -655,9 +655,9 @@ export const advancedCases = [
       12,
       8
     ],
-    "unit": "fictional reports",
+    "unit": "reports",
     "claim": "The highest weekly count proves exactly where the illness started.",
-    "investigation": "Identify two additional types of evidence that could help investigate a fictional pattern without identifying individuals.",
+    "investigation": "Identify two additional types of evidence that could help investigate a pattern without identifying individuals.",
     "audience": "A school newspaper reader"
   },
   {
@@ -695,7 +695,7 @@ export const advancedCases = [
       20,
       28
     ],
-    "unit": "fictional task score",
+    "unit": "task score",
     "claim": "A higher score in one group proves the group label caused the difference.",
     "investigation": "Propose two alternative explanations and a fair study design to test a specific cause.",
     "audience": "A student interpreting a headline"
@@ -724,7 +724,7 @@ export const advancedCases = [
     "id": 37,
     "department": 13,
     "title": "Growth measurements over time",
-    "teach": "Children grow at different rates. Repeated measurements over time can be more informative than one observation. Fictional height data are for practising measurement, not judging a child's health.",
+    "teach": "Children grow at different rates. Repeated measurements over time can be more informative than one observation. Sample height data are for practising measurement, not judging a child's health.",
     "labels": [
       "Year 1",
       "Year 2",
@@ -737,14 +737,14 @@ export const advancedCases = [
     ],
     "unit": "cm",
     "claim": "Every child must grow by exactly the same number of centimetres every year.",
-    "investigation": "Explain why repeated consistent measurements matter and why a single fictional growth record cannot define what is healthy for everyone.",
+    "investigation": "Explain why repeated consistent measurements matter and why a single growth record cannot define what is healthy for everyone.",
     "audience": "A younger student worried about comparing heights"
   },
   {
     "id": 38,
     "department": 13,
     "title": "Reading and movement practice",
-    "teach": "Children develop skills through many interacting factors, including practice, opportunity and development. A fictional task score is not a diagnosis or a measure of overall ability.",
+    "teach": "Children develop skills through many interacting factors, including practice, opportunity and development. A task score is not a diagnosis or a measure of overall ability.",
     "labels": [
       "Session A",
       "Session B",
@@ -758,7 +758,7 @@ export const advancedCases = [
     "unit": "model task points",
     "claim": "One timed task tells us everything about a child's abilities.",
     "investigation": "Plan a supportive repeat assessment that collects more than speed and explains what the data cannot tell us.",
-    "audience": "A family reading a fictional progress report"
+    "audience": "A family reading a progress report"
   },
   {
     "id": 39,
@@ -775,7 +775,7 @@ export const advancedCases = [
       7,
       9
     ],
-    "unit": "fictional recall points",
+    "unit": "recall points",
     "claim": "Using the longest and hardest medical words always makes an explanation better.",
     "investigation": "Design a fair comparison of explanations and describe how to check understanding respectfully.",
     "audience": "A child who wants to know what a stethoscope does"
@@ -795,16 +795,16 @@ export const advancedCases = [
       35,
       45
     ],
-    "unit": "fictional activity minutes",
+    "unit": "activity minutes",
     "claim": "A single diary entry proves the cause of any health concern.",
-    "investigation": "Explain two missing context variables and design a fictional diary with consistent measurements.",
+    "investigation": "Explain two missing context variables and design a diary with consistent measurements.",
     "audience": "A family learning how to read a simple wellness record"
   },
   {
     "id": 41,
     "department": 14,
     "title": "Understanding screening data",
-    "teach": "Screening looks for signs that may warrant further evaluation. A positive screening result is not necessarily a diagnosis, and tests can have false results. This classroom model uses fictional counts only.",
+    "teach": "Screening looks for signs that may warrant further evaluation. A positive screening result is not necessarily a diagnosis, and tests can have false results. This classroom model uses counts only.",
     "labels": [
       "Group A",
       "Group B",
@@ -815,7 +815,7 @@ export const advancedCases = [
       8,
       12
     ],
-    "unit": "fictional flagged results",
+    "unit": "flagged results",
     "claim": "Every flagged screening result proves someone has a disease.",
     "investigation": "Explain the difference between screening and confirmation and identify what additional evidence would be needed.",
     "audience": "A student who is confused by the word screening"
@@ -835,7 +835,7 @@ export const advancedCases = [
       40,
       90
     ],
-    "unit": "fictional shares",
+    "unit": "shares",
     "claim": "The most shared health post is automatically the most reliable.",
     "investigation": "Create a checklist for comparing the posts and explain how evidence quality differs from popularity.",
     "audience": "A friend who sees a dramatic health claim online"
@@ -857,7 +857,7 @@ export const advancedCases = [
     ],
     "unit": "relevant facts recorded",
     "claim": "A longer report always contains more useful information.",
-    "investigation": "Design a concise fictional incident report with clearly separated observations and unknowns.",
+    "investigation": "Design a concise incident report with clearly separated observations and unknowns.",
     "audience": "A teammate who needs a clear handover"
   },
   {
@@ -875,10 +875,10 @@ export const advancedCases = [
       8,
       10
     ],
-    "unit": "fictional facts recalled",
+    "unit": "facts recalled",
     "claim": "Repeating a message accurately is a waste of time.",
     "investigation": "Design a safe team-message experiment that compares communication methods and identifies sources of error.",
-    "audience": "A teammate joining a fictional emergency simulation"
+    "audience": "A teammate joining an emergency simulation"
   },
   {
     "id": 45,
@@ -897,7 +897,7 @@ export const advancedCases = [
     ],
     "unit": "model reading units",
     "claim": "A single unusual number always proves the exact cause of an emergency.",
-    "investigation": "Explain why timing and consistent measurement matter and write a fictional handover that distinguishes facts from guesses.",
+    "investigation": "Explain why timing and consistent measurement matter and write a handover that distinguishes facts from guesses.",
     "audience": "A team member reviewing a simulation chart"
   },
   {
@@ -958,13 +958,13 @@ export const advancedCases = [
     "unit": "model outcome units",
     "claim": "A convincing graph is enough evidence to prove every possible explanation.",
     "investigation": "Write a fair follow-up plan that distinguishes competing explanations and names a measurable outcome.",
-    "audience": "A science fair judge evaluating a fictional medical model"
+    "audience": "A science fair judge evaluating a medical model"
   },
   {
     "id": 49,
     "department": 3,
     "title": "Integrated case: exercise and recovery",
-    "teach": "During activity, the heart, lungs and muscles cooperate to supply oxygen and release heat. Recovery readings vary with effort and the time of measurement. This fictional breathing-rate record is not a clinical assessment.",
+    "teach": "During activity, the heart, lungs and muscles cooperate to supply oxygen and release heat. Recovery readings vary with effort and the time of measurement. This breathing-rate record is not a clinical assessment.",
     "labels": [
       "Before activity",
       "Immediately after",
@@ -1124,7 +1124,7 @@ export const advancedCases = [
     "id": 57,
     "department": 6,
     "title": "Integrated case: interpreting a sleep-and-attention study",
-    "teach": "Sleep supports many aspects of brain function, and attention can affect task performance. A small fictional dataset cannot prove that one factor caused a change. Other factors such as practice and environment may matter.",
+    "teach": "Sleep supports many aspects of brain function, and attention can affect task performance. A small dataset cannot prove that one factor caused a change. Other factors such as practice and environment may matter.",
     "labels": [
       "Group A",
       "Group B",
@@ -1135,16 +1135,16 @@ export const advancedCases = [
       24,
       30
     ],
-    "unit": "fictional task points",
+    "unit": "task points",
     "claim": "Three group scores prove exactly how much sleep every individual needs.",
-    "investigation": "Design a fair fictional study, identify two possible confounding variables, and explain why the dataset is not individual medical guidance.",
+    "investigation": "Design a fair study, identify two possible confounding variables, and explain why the dataset is not individual medical guidance.",
     "audience": "A classmate evaluating a claim about study habits"
   },
   {
     "id": 58,
     "department": 12,
     "title": "Medical ethics: privacy and evidence",
-    "teach": "Responsible scientific work protects participants' identities, obtains appropriate permission and reports findings honestly. Aggregated fictional data describe groups without identifying individuals.",
+    "teach": "Responsible scientific work protects participants' identities, obtains appropriate permission and reports findings honestly. Aggregated data describe groups without identifying individuals.",
     "labels": [
       "Anonymous group A",
       "Anonymous group B",
@@ -1155,9 +1155,9 @@ export const advancedCases = [
       18,
       24
     ],
-    "unit": "fictional responses",
+    "unit": "responses",
     "claim": "A scientist must publish every participant's name to make research trustworthy.",
-    "investigation": "Explain two ways to report results transparently while protecting privacy and design a consent-aware fictional survey.",
+    "investigation": "Explain two ways to report results transparently while protecting privacy and design a consent-aware survey.",
     "audience": "A new member of a school research team"
   },
   {
@@ -1175,7 +1175,7 @@ export const advancedCases = [
       7,
       10
     ],
-    "unit": "fictional comprehension points",
+    "unit": "comprehension points",
     "claim": "If a child does not understand a medical word immediately, they cannot learn science.",
     "investigation": "Design an accessible explanation using a diagram, a simple analogy and a teach-back question; explain how you would compare its effectiveness.",
     "audience": "A younger learner who is nervous about medical vocabulary"
@@ -1195,9 +1195,9 @@ export const advancedCases = [
       36,
       30
     ],
-    "unit": "fictional investigation points",
+    "unit": "investigation points",
     "claim": "One impressive measurement proves every explanation in a medical science report.",
     "investigation": "Choose three body systems studied in the academy, explain how they interact, and propose a controlled investigation with measurable outcomes and clear limitations.",
-    "audience": "A panel of fictional supervising doctors and science teachers"
+    "audience": "A panel of supervising doctors and science teachers"
   }
 ];
