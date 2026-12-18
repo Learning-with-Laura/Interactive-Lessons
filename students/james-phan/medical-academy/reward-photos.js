@@ -1,5 +1,6 @@
 // Reward reference photographs. Source pages retain credit and licence information.
 export const rewardPhotos={
+  "community-2": ["https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/NHCL_unveils_newest_addition_Austin%27s_Playroom_151020-N-BQ817-066.jpg/960px-NHCL_unveils_newest_addition_Austin%27s_Playroom_151020-N-BQ817-066.jpg","https://commons.wikimedia.org/wiki/File:NHCL_unveils_newest_addition_Austin%27s_Playroom_151020-N-BQ817-066.jpg","U.S. Navy photo by Albert Jones · public domain · Austin’s Playroom at Naval Hospital Camp Lejeune"],
   "scrubs-0": [
     "https://www.wearfigs.com/i/shopify/s/files/1/0139/8942/files/2025_Q4_10_CARRIBEAN_BLUE_LEON_TERRANCE_024.jpg?v=1775670704&width=640",
     "https://www.wearfigs.com/products/mens-leon-scrub-top?color=Caribbean+Blue",
