@@ -65,3 +65,19 @@
 .power-guide p{margin:6px 0 0}
 .power-guide kbd{background:#fff;border:1px solid #b9d4e3;border-radius:5px;padding:1px 5px;font-size:.92em;font-weight:750;color:#244562;white-space:nowrap}
 .power-key{white-space:nowrap}
+
+/* A shared lesson-wide question number in student screens, live view, and previews. */
+.question-position{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px 16px;background:linear-gradient(115deg,#e8e0fe,#ddf6ff);border:1px solid #b9a7e8;border-left:5px solid #7850b9;border-radius:12px;padding:13px 17px;margin:12px 0 10px;color:#48277d}
+.question-position strong{font-size:clamp(22px,3vw,32px);line-height:1.15;letter-spacing:-.025em}
+.question-position strong small{font-size:.58em;font-weight:700;color:#5d487b;letter-spacing:0}
+.question-position>span{font-size:.88rem;font-weight:750;color:#3f5977}
+.qnum{display:flex;gap:7px;margin:10px 0 17px;flex-wrap:wrap}
+.qnum span,.qnum button{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px;height:auto;flex:0 1 auto;padding:6px 12px;border-radius:9px;background:#f0eafa;border:1px solid #d9cbed;color:#523a7f;font-size:.95rem;font-weight:800;box-shadow:none}
+.qnum span.current,.qnum button.current{background:#7045ae;color:#fff;border-color:#7045ae}
+.qnum span.complete,.qnum button.complete{background:#daefe0;color:#24683d;border-color:#9dccad}
+.qnum .complete.current{background:#328052;color:white;border-color:#328052}
+.qnum button:hover{border-color:#7045ae;background:#e7d8fb;color:#48277d}
+.example-position{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:10px 13px;background:#edf8fe;border:1px solid #b6ddeb;border-radius:10px;color:#345d80;margin:10px 0}
+.example-position strong{font-size:1rem}.example-position span{font-size:.86rem}
+.preview-number-label{color:#5c3d92;font-weight:750;margin-bottom:3px}
+.catalog-q .question-position{margin-top:0}
