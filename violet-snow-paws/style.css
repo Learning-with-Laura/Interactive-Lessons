@@ -89,3 +89,5 @@
 .rename-editor input{width:100%;min-width:0;box-sizing:border-box;font-size:1rem;padding:8px}
 .rename-actions{display:flex;flex-wrap:wrap;gap:5px}.rename-actions button{flex:1 1 auto;font-size:.75rem;padding:7px}
 .rename-editor .status{margin:0}
+
+.yorkie-portrait{background-image:url("yorkie-mix.webp");background-size:cover;background-position:center}
