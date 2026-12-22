@@ -35,3 +35,28 @@
 .graph-choice.selected{background:#e2d3fb;border:2px solid #8154b6;color:#523086}
 #graphNotice{font-size:13px;margin:4px 0 0}
 @media(max-width:600px){.graph-entry{padding:10px}.graph-choices{grid-template-columns:1fr}.graph-controls{gap:5px}.graph-controls button{font-size:13px;padding:7px 9px}.graph-board{min-height:220px}}
+
+/* A question-level coach, independent of the student's own answer. */
+.coach-open{display:block;width:100%;margin:12px 0 16px;border:2px solid #7b55b8;border-radius:13px;background:#f1eafe;color:#492581;padding:14px 17px;text-align:center;font-size:1rem;font-weight:800;box-shadow:0 3px 0 #e2d6f5;cursor:pointer}
+.coach-open:hover,.coach-open:focus-visible{background:#e5d8ff}
+.coach-panel{background:linear-gradient(140deg,#f1eaff,#e9f8ff);border:2px solid #b9a0e6;border-radius:18px;padding:19px;margin:16px 0 20px;outline:none;scroll-margin:18px}
+.coach-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.coach-kicker{color:#66439d;font-size:.72rem;font-weight:850;letter-spacing:.06em}
+.coach-panel h3{font-size:1.3rem;color:#4e3385;margin:5px 0 0}
+.coach-count{background:white;border:1px solid #d7c4f2;border-radius:999px;padding:7px 12px;font-weight:800;color:#5c3795;white-space:nowrap}
+.coach-intro{font-size:.93rem;color:#40536d;margin:9px 0}
+.coach-progress{height:7px;background:#dcd5ef;border-radius:99px;overflow:hidden;margin:12px 0 15px}
+.coach-progress div{height:100%;background:linear-gradient(90deg,#7651b7,#398eba);border-radius:99px}
+.coach-step{display:flex;gap:12px;align-items:flex-start;background:white;border:1px solid #d8cfec;border-radius:12px;padding:13px;margin:10px 0;color:#233f5f}
+.coach-step:last-of-type{border-color:#a58bcf}
+.coach-number{display:grid;place-items:center;background:#7552b4;color:white;font-weight:800;border-radius:50%;width:29px;height:29px;flex:0 0 29px}
+.coach-step strong{color:#543287;font-size:1rem}
+.coach-step p{margin:5px 0 0;line-height:1.6;overflow-wrap:anywhere}
+.coach-demo{background:#fff;border:1px solid #a7cfdf;border-radius:12px;padding:12px;margin-top:14px}
+.coach-demo small{display:block;margin:5px 0 10px;color:#50677c}
+.coach-demo .graph-board{cursor:default;margin:0 auto}
+.coach-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.coach-finished{font-weight:800;color:#23634b;flex-basis:100%;padding:5px 0}
+.catalog-tutor{margin:10px 0 14px}
+.teacher-overview{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+@media(max-width:520px){.coach-panel{padding:13px}.coach-actions button{flex:1 1 auto}.coach-step{padding:10px;gap:8px}}
