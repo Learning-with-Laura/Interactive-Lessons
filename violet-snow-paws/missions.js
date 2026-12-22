@@ -100,3 +100,27 @@ Q("A circle's radius grows by 3 cm per second. At 4 seconds, find circumference,
 Q("A delivery truck travels 120 km in 1.5 hours, then 60 km in 1 hour. Find average speed for the full journey.",72,"km/h","Use total distance divided by total time, not average of two speeds.","180 ÷ 2.5 = 72 km/h.")
 ])
 ];
+
+// Interactive graph challenges are appended to preserve every existing question index.
+// The answers are human-readable for the teacher dashboard; the graph task checks plotted work.
+const G=(prompt,answer,hint,why,graphTask)=>({...Q(prompt,answer,"",hint,why),graphTask});
+MISSIONS[3].qs.push(
+  G("Plot all four points from this table: x = 0, 1, 2, 3 and y = 2, 4, 6, 8. Tap each coordinate on the graph.","(0, 2), (1, 4), (2, 6), (3, 8)","Start at the origin. Move horizontally to x, then vertically to y. For (1, 4), go right 1 and up 4.","The four points form a straight pattern, increasing by 2 each time.",{kind:"points",count:4,expected:[[0,2],[1,4],[2,6],[3,8]],bounds:[-2,5,-2,9]})
+);
+MISSIONS[4].qs.push(
+  G("Build a line with slope 2 through (0, 1). Plot (0, 1), then another point on the line.","Any two distinct points on y = 2x + 1 including (0, 1)","Begin at (0, 1). Rise 2 and run 1 to reach (1, 3).","The slope is 2 ÷ 1 = 2; the complete line is y = 2x + 1.",{kind:"line",count:2,m:2,b:1,required:[[0,1]],bounds:[-5,5,-6,6]})
+);
+MISSIONS[5].qs.push(
+  G("Graph y = −x + 3. Plot any two different points that make the equation true.","Line y = −x + 3","Start at the y-intercept (0, 3). Slope −1 means down 1 and right 1.","For example, (0, 3) and (1, 2) are on the line.",{kind:"line",count:2,m:-1,b:3,bounds:[-5,5,-5,6]}),
+  G("Graph 2x + 3y = 6 using its intercepts. Plot the x-intercept and the y-intercept.","(3, 0) and (0, 2)","For x-intercept set y = 0; for y-intercept set x = 0.","The x-intercept is (3, 0), the y-intercept is (0, 2). Connect them.",{kind:"line",count:2,m:-2/3,b:2,required:[[3,0],[0,2]],bounds:[-5,5,-5,5]})
+);
+MISSIONS[6].qs.push(
+  G("Graph y ≥ x − 2. Plot two points on the boundary, choose solid or dashed, then select the region to shade.","Solid boundary y = x − 2; shade above","Start at (0, −2) and use slope 1. The ≥ symbol includes the boundary and means shade above.","The line is solid because equality is allowed; shade above it.",{kind:"inequality",count:2,m:1,b:-2,line:"solid",shade:"above",bounds:[-5,5,-5,5]}),
+  G("Graph y < −2x + 4. Plot two boundary points and select the correct line style and shaded region.","Dashed boundary y = −2x + 4; shade below","Start at (0, 4), then go down 2 and right 1. A strict < excludes the boundary.","Use a dashed line and shade below; for example, the origin satisfies 0 < 4.",{kind:"inequality",count:2,m:-2,b:4,line:"dashed",shade:"below",bounds:[-5,5,-5,6]})
+);
+MISSIONS[7].qs.push(
+  G("The graph shows y = x + 1 (blue) and y = −x + 5 (purple). Tap the point where the lines intersect.","(2, 3)","Look where the two coloured lines cross. Read the x-coordinate first.","Both lines have y = 3 when x = 2. The point of intersection is (2, 3).",{kind:"points",count:1,expected:[[2,3]],givenLines:[[1,1],[-1,5]],bounds:[-5,5,-5,6]})
+);
+MISSIONS[10].qs.push(
+  G("Build a distance-from-home graph. At 0 h the puppy patrol is home (0 km), at 2 h it is 4 km away, at 4 h it is still 4 km away, and at 6 h it is home. Plot the four points in any order.","(0, 0), (2, 4), (4, 4), (6, 0)","Time is on the horizontal axis. Distance from home is on the vertical axis. Plot each pair, then look at the connecting path.","The flat section means the patrol stopped; the downward section means it returned home.",{kind:"path",count:4,expected:[[0,0],[2,4],[4,4],[6,0]],bounds:[0,7,0,6],axis:["Time (h)","Distance (km)"]})
+);

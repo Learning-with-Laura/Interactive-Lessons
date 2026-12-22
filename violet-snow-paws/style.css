@@ -16,3 +16,22 @@
 .mystery .rescue-name{color:#718092;font-weight:600}
 .teacher-strip{box-shadow:none;margin:14px 0}
 @media(max-width:600px){.rescue-strip{padding:10px;margin-bottom:12px}.rescue-tile{flex-basis:66px;width:66px}.rescue-tile .strip-portrait,.strip-lock{width:66px;height:61px}.rescue-strip-heading strong{font-size:15px}.rescue-strip-heading span{font-size:12px}}
+
+/* Tap-to-plot winter graph lab */
+.graph-entry{border:1px solid #b9d7eb;background:#fff;border-radius:16px;padding:16px;margin:16px 0}
+.graph-header{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#174e78}.graph-header strong{font-size:18px}.graph-header span{font-size:13px;font-weight:750;color:#55748c}
+.graph-directions{margin:8px 0;color:#47657d;font-size:15px}
+.graph-board{display:block;width:100%;max-width:680px;height:auto;background:#fff;border:1px solid #d7e7f1;border-radius:12px;margin:8px auto}
+.graph-clickable{cursor:crosshair;touch-action:manipulation}
+.graph-points{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-height:31px;margin:6px 0}
+.point-chip{background:#e9defc;color:#5c328f;border:1px solid #d8c4f0;border-radius:99px;padding:4px 8px;font-size:14px;font-weight:750}
+.graph-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.graph-controls label{display:flex;align-items:center;gap:5px;font-weight:800;color:var(--navy)}
+.graph-controls select{padding:7px 9px;min-height:42px;min-width:58px}
+.graph-controls button{padding:8px 11px}
+.graph-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #dbe9f3;padding-top:12px;margin-top:12px}
+.graph-choices>div{background:#eef6ff;padding:11px;border-radius:12px}
+.graph-choices .actions{margin-top:8px;gap:6px}
+.graph-choice.selected{background:#e2d3fb;border:2px solid #8154b6;color:#523086}
+#graphNotice{font-size:13px;margin:4px 0 0}
+@media(max-width:600px){.graph-entry{padding:10px}.graph-choices{grid-template-columns:1fr}.graph-controls{gap:5px}.graph-controls button{font-size:13px;padding:7px 9px}.graph-board{min-height:220px}}
