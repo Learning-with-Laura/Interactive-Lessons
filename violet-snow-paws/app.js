@@ -103,8 +103,52 @@ root.innerHTML=controls+(teacherTab==="live"?'<div class="teacher-card"><h2>Live
 function exportCSV(){const s=live;let rows=[["Mission","Question","Prompt","Expected answer","Student answer","Attempts","Hints","Correct","Puppy breed","Puppy name"]];MISSIONS.forEach((m,i)=>m.qs.forEach((q,j)=>{const r=qa(s,i,j);rows.push([m.title,j+1,q.prompt,q.answer,r?.last||"",r?.attempts||0,r?.hints||0,r?.correct?"Yes":"",m.breed,s?.names?.[i]||""])}));const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\r\n");const url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));const a=document.createElement("a");a.href=url;a.download="snow-paws-progress.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 async function startStudent(u){stop();mode="student";studentKey="snow-paws-v1-"+u.uid;let local;try{local=JSON.parse(localStorage.getItem(studentKey))}catch{}state=normalize(local);const own=epoch;gateStatus("Checking your saved progress…");try{const snap=await api.getDocFromServer(path());if(own!==epoch)return;const remote=snap.data()?.answers?.state;if(validState(remote)&&(!validState(local)||remote.updated>=local.updated))state=normalize(remote);cloudReady=true}catch(e){if(own!==epoch)return;cloudReady=false}state.sessionStart=Date.now();state.online=true;renderStudent();syncStatus(cloudReady?"☁ Live connected":"⚠ Local only · cloud access unavailable");if(cloudReady){queue(true);heartbeat=setInterval(()=>{if(mode==="student"){state.online=true;queue(true)}},30000)}else{queue()}}
 function startTeacher(){stop();mode="teacher";state=fresh();teacherTab="live";live=null;lastCloud="Connecting to live progress…";renderTeacher();unsubscribe=api.onSnapshot(path(),snap=>{const row=snap.data()?.answers?.state;live=validState(row)?normalize(row):null;const age=live?Date.now()-live.updated:null;lastCloud=live?"Last cloud update: "+timestamp(live.updated)+(age<65000&&live.online?" · Active recently":" · Not recently active"):"Connected · no saved progress yet";if(mode==="teacher"&&teacherTab==="live")renderTeacher()},e=>{lastCloud="Live connection unavailable: "+(e.code==="permission-denied"?"Firebase permission denied":"connection error")+" · teacher previews are still available.";if(mode==="teacher")renderTeacher()})}
-function logout(){if(mode==="demo"){mode="gate";state=fresh();display("gate");return}if(mode==="preview"){backTeacher();return}if(mode==="student"){state.online=false;queue(true)}if(auth)api.signOut(auth)}
+function logout(){if(mode==="demo"){mode="gate";state=fresh();display("gate");$("signout").textContent="Sign out";if(user&&welcomeRole&&verifiedWelcomeUid===user.uid)showSignedInWelcome(user,welcomeRole);else if(api&&auth)showSignIn();return}if(mode==="preview"){backTeacher();return}if(mode==="student"){state.online=false;queue(true)}if(auth)api.signOut(auth)}
 $("signout").onclick=logout;$("demo").onclick=()=>{stop();mode="demo";state=fresh();renderStudent();$("signout").hidden=false;$("signout").textContent="Exit preview"};
 window.addEventListener("pagehide",()=>{if(mode==="student"){state.online=false;queue(true)}});
-async function init(){try{const [a,b,f]=await Promise.all([import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"),import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js"),import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js")]);const app=a.initializeApp({apiKey:"AIzaSyC7y-jx-LMOJyjtbLHuChc3yEGZXlQrtZ8",authDomain:"live-learning-with-laura.firebaseapp.com",projectId:"live-learning-with-laura",storageBucket:"live-learning-with-laura.firebasestorage.app",messagingSenderId:"846701984036",appId:"1:846701984036:web:0447c64aef753c1c1e1bb1"});api={...b,...f};auth=b.getAuth(app);db=f.getFirestore(app);$("login").disabled=false;gateStatus("Use your usual Google account.");$("login").onclick=async()=>{try{const p=new b.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});await b.signInWithPopup(auth,p)}catch(e){gateStatus("Sign-in failed. "+(e.code||"Try again."))}};b.onAuthStateChanged(auth,async u=>{if(!u){stop();user=null;mode="gate";state=fresh();display("gate");$("signout").textContent="Sign out";return}user=u;$("signout").textContent="Sign out";try{const token=await u.getIdTokenResult();if(auth.currentUser?.uid!==u.uid)return;if(token.signInProvider!=="google.com"||!u.emailVerified){mode="gate";display("gate");gateStatus("Please use your verified Google account.");return}if(u.email?.toLowerCase()===TEACHER)startTeacher();else if(u.uid===STUDENT)await startStudent(u);else{mode="gate";display("gate");gateStatus("This Google account is not authorised for this lesson. Sign out and use your usual account.")}}catch{gateStatus("Unable to verify account. Please sign in again.")}})}catch{gateStatus("Live sign-in is unavailable. A practice preview is still available.")}}
+// Auth restores the account only; the welcome page stays until the visitor chooses to enter.
+let welcomeRole=null,verifiedWelcomeUid=null;
+function showSignIn(){
+  welcomeRole=null;verifiedWelcomeUid=null;
+  const button=$("login");button.textContent="🐾 Sign in with Google";button.disabled=false;
+  gateStatus("Use your usual Google account.");
+  button.onclick=async()=>{try{button.disabled=true;const p=new api.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});await api.signInWithPopup(auth,p)}catch(e){button.disabled=false;gateStatus("Sign-in failed. "+(e.code||"Try again."))}};
+}
+function showSignedInWelcome(u,role){
+  welcomeRole=role;verifiedWelcomeUid=u.uid;
+  const button=$("login");button.disabled=false;
+  button.textContent=role==="teacher"?"🐾 Open Rescue Headquarters":"🐾 Start / Continue Snow Paws";
+  gateStatus(role==="teacher"?"Welcome back! Your teacher dashboard is ready.":"Welcome back! Your winter puppy adventure awaits.");
+  button.onclick=async()=>{
+    if(!user||auth.currentUser?.uid!==verifiedWelcomeUid||user.uid!==u.uid)return;
+    button.disabled=true;
+    if(role==="teacher"){startTeacher();return}
+    await startStudent(u);
+  };
+}
+async function init(){
+  try{
+    const [a,b,f]=await Promise.all([import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"),import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js"),import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js")]);
+    const app=a.initializeApp({apiKey:"AIzaSyC7y-jx-LMOJyjtbLHuChc3yEGZXlQrtZ8",authDomain:"live-learning-with-laura.firebaseapp.com",projectId:"live-learning-with-laura",storageBucket:"live-learning-with-laura.firebasestorage.app",messagingSenderId:"846701984036",appId:"1:846701984036:web:0447c64aef753c1c1e1bb1"});
+    api={...b,...f};auth=b.getAuth(app);db=f.getFirestore(app);
+    b.onAuthStateChanged(auth,async u=>{
+      if(!u){
+        stop();user=null;showSignIn();
+        if(mode!=="demo"){mode="gate";state=fresh();display("gate");$("signout").textContent="Sign out";}
+        return;
+      }
+      user=u;$("login").disabled=true;$("signout").textContent="Sign out";
+      $("login").textContent="🐾 Checking your account…";
+      gateStatus("Verifying your Google account…");
+      try{
+        const token=await u.getIdTokenResult();if(auth.currentUser?.uid!==u.uid)return;
+        mode="gate";display("gate");
+        if(token.signInProvider!=="google.com"||!u.emailVerified){showSignIn();gateStatus("Please use your verified Google account.");return}
+        if(u.email?.toLowerCase()===TEACHER)showSignedInWelcome(u,"teacher");
+        else if(u.uid===STUDENT)showSignedInWelcome(u,"student");
+        else{showSignIn();gateStatus("This Google account is not authorised for this lesson. Please use your usual account.")}
+      }catch{showSignIn();gateStatus("Unable to verify account. Please sign in again.")}
+    });
+  }catch{gateStatus("Live sign-in is unavailable. A practice preview is still available.")}
+}
 init();
