@@ -91,3 +91,7 @@
 .rename-editor .status{margin:0}
 
 .yorkie-portrait{background-image:url("yorkie-mix.webp");background-size:cover;background-position:center}
+
+.submitted-note,.submit-required{font-size:.9rem;margin:12px 0 0;color:#41617b}
+.submitted-note{color:#28643e;font-weight:700}
+.next-after-attempt{border:2px solid #8c6cc5;color:#4f327e;background:#f3eafa}
