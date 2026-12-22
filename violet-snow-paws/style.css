@@ -60,3 +60,8 @@
 .catalog-tutor{margin:10px 0 14px}
 .teacher-overview{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
 @media(max-width:520px){.coach-panel{padding:13px}.coach-actions button{flex:1 1 auto}.coach-step{padding:10px;gap:8px}}
+
+.power-guide{background:#f0f9ff;border:1px solid #a9d8ee;border-left:4px solid #388fb8;padding:12px 14px;border-radius:12px;margin:14px 0;color:#244562;font-size:.92rem;line-height:1.5}
+.power-guide p{margin:6px 0 0}
+.power-guide kbd{background:#fff;border:1px solid #b9d4e3;border-radius:5px;padding:1px 5px;font-size:.92em;font-weight:750;color:#244562;white-space:nowrap}
+.power-key{white-space:nowrap}
