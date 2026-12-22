@@ -81,3 +81,11 @@
 .example-position strong{font-size:1rem}.example-position span{font-size:.86rem}
 .preview-number-label{color:#5c3d92;font-weight:750;margin-bottom:3px}
 .catalog-q .question-position{margin-top:0}
+
+.rescue-pup-button{display:block;padding:0;border:0;background:none;box-shadow:none;border-radius:10px;width:100%;cursor:pointer}
+.rescue-pup-button:hover,.rescue-pup-button:focus-visible{outline:2px solid #7850b9;outline-offset:2px}
+.rename-btn{font-size:.8rem;padding:7px;margin-top:9px;width:100%}
+.rename-editor{margin-top:10px;display:grid;gap:5px}.rename-editor label{font-size:.8rem;font-weight:750;color:#513487}
+.rename-editor input{width:100%;min-width:0;box-sizing:border-box;font-size:1rem;padding:8px}
+.rename-actions{display:flex;flex-wrap:wrap;gap:5px}.rename-actions button{flex:1 1 auto;font-size:.75rem;padding:7px}
+.rename-editor .status{margin:0}

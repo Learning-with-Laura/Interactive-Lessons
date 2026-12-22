@@ -18,12 +18,12 @@ async function flush(){if(mode!=="student"||!cloudReady||writing||!dirty)return;
 function statRefresh(){const a=stats(state);$("progressText").textContent=a.p+" of "+MISSIONS.length+" puppies rescued";$("progressBar").style.width=(a.a/TOTAL*100)+"%";$("statPuppies").textContent="🐾 "+a.p+" puppies";$("statAnswered").textContent="❄️ "+a.a+" / "+TOTAL+" solved";$("statHints").textContent="💡 "+a.hints+" hints used"}
 function portrait(i,cls=""){return '<div role="img" aria-label="'+esc(MISSIONS[i].breed)+' puppy portrait" class="portrait '+cls+'" style="--pos-x:'+(i%4*100/3)+'%;--pos-y:'+(Math.floor(i/4)*100/3)+'%"></div>'}
 // The same collection strip appears in student view and the live teacher view.
-function puppyStripInner(s){
+function puppyStripInner(s,editable=false){
   const names=s?.names||{},count=Object.keys(names).length;
   return '<div class="rescue-strip-heading"><strong>🐾 Puppy collection</strong><span>'+count+' / '+MISSIONS.length+' rescued</span></div><div class="rescue-strip-track" role="list" aria-label="Rescue rewards">'+MISSIONS.map((m,i)=>{
     const name=names[i];
     return '<div role="listitem" class="rescue-tile '+(name?'rescued':'mystery')+'" aria-label="'+esc(name?name+', '+m.breed:'Puppy '+(i+1)+' locked')+'">'+
-      (name?portrait(i,'strip-portrait'):'<div class="strip-lock" aria-hidden="true"><span>🔒</span></div>')+
+      (name?(editable?'<button class="rescue-pup-button" onclick="openCollection('+i+')" title="Open or rename '+esc(name)+'" aria-label="Open or rename '+esc(name)+'">'+portrait(i,'strip-portrait')+'</button>':portrait(i,'strip-portrait')):'<div class="strip-lock" aria-hidden="true"><span>🔒</span></div>')+
       '<div class="rescue-name" title="'+esc(name||'Locked puppy '+(i+1))+'">'+esc(name||'Locked')+'</div></div>';
   }).join('')+'</div>';
 }
@@ -31,7 +31,7 @@ function renderRescueStrip(){
   const el=$("rescueStrip");if(!el)return;
   const old=el.querySelector(".rescue-strip-track"),scrollLeft=old?.scrollLeft||0,previous=Number(el.dataset.earned||0);
   const count=Object.keys(state.names||{}).length;
-  el.innerHTML=puppyStripInner(state);el.dataset.earned=count;
+  el.innerHTML=puppyStripInner(state,true);el.dataset.earned=count;
   const track=el.querySelector(".rescue-strip-track");track.scrollLeft=scrollLeft;
   if(count>previous&&count>0){const latest=track.querySelectorAll(".rescued")[count-1];if(latest){const right=latest.offsetLeft+latest.offsetWidth;if(right>track.scrollLeft+track.clientWidth)track.scrollLeft=right-track.clientWidth+10;}}
 }
@@ -129,11 +129,17 @@ else{if(state.feedback==="wrong")out+='<div class="feedback error"><strong>Not q
 out+='</section>';
 }else if(state.phase==="reward"){
 out+='<div class="confetti">❄️ ✨ 🐾 ✨ ❄️</div><h2>Mission complete! Meet your puppy.</h2><section class="puppy-reward">'+portrait(state.mi)+'<div><span class="eyebrow">A NEW RESCUE FRIEND</span><h2>'+esc(m.breed)+'</h2><p>'+esc(m.description)+'</p><label for="puppyName">Give your puppy a name</label><input id="puppyName" class="namefield" type="text" maxlength="40" placeholder="Choose a special name…" value="'+esc(state.draft)+'" oninput="state.draft=this.value;queue()" onkeydown="if(event.key===\'Enter\')adopt()"><p id="nameStatus" class="status"></p><button class="primary" onclick="adopt()">🐾 Welcome to the rescue!</button></div></section>';
-}else if(state.phase==="complete"){out+='<div class="confetti">🎉 🐾 🎉</div><section class="puppy-reward">'+portrait(state.mi)+'<div><h2>Welcome, '+esc(state.names[state.mi])+'!</h2><p>'+esc(m.breed)+' · You have earned and named this puppy. Your rescue family is growing.</p><button class="primary" onclick="nextMission()">'+(state.mi===MISSIONS.length-1?'Finish the adventure':'Next mission')+'</button>'+(graphPracticeRemaining()?'<button class="secondary" style="margin-top:8px" onclick="startGraphPractice()">📍 Practise new graphing challenges</button>':"")+'</div></section>'}
+}else if(state.phase==="complete"){out+='<div class="confetti">🎉 🐾 🎉</div><section class="puppy-reward">'+portrait(state.mi)+'<div><h2>Welcome, '+esc(state.names[state.mi])+'!</h2><p>'+esc(m.breed)+' · You have earned and named this puppy. Your rescue family is growing.</p><button class="primary" onclick="nextMission()">'+(state.mi===MISSIONS.length-1?'Finish the adventure':'Next mission')+'</button>'+'<button class="secondary" style="margin-top:8px" onclick="openCollection('+state.mi+')">✏️ Rename puppy</button>'+(graphPracticeRemaining()?'<button class="secondary" style="margin-top:8px" onclick="startGraphPractice()">📍 Practise new graphing challenges</button>':"")+'</div></section>'}
 else{out+='<div class="confetti">🏆 🐾 ❄️</div><h2>'+ (mode==="demo"?"Preview complete!":"Your winter rescue is complete!")+'</h2><p>Look at everything you accomplished. You rescued '+stats(state).p+' puppy friends and solved '+stats(state).a+' challenges.</p><button class="primary" onclick="openCollection()">Visit your puppies</button>'+(mode==="preview"?'<button class="secondary" onclick="backTeacher()">Back to teacher</button>':'')};
 p.innerHTML=out;drawAll(p);if(scroll) $("rescueStrip").scrollIntoView({block:"nearest",behavior:"auto"});else if(document.activeElement===document.body) p.focus({preventScroll:true});
 }
-function openCollection(){const t=mode==="teacher"||mode==="preview";$("collectionGrid").innerHTML=MISSIONS.map((m,i)=>'<div class="puppy-card">'+(state.names[i]||t?portrait(i):'<div class="locked-pup">🔒</div>')+'<strong>'+esc(state.names[i]||(t?m.breed:"Puppy "+(i+1)))+'</strong><small>'+esc(state.names[i]?m.breed:t?"Teacher preview":"Rescue mission "+(i+1))+'</small></div>').join("");$("collection").showModal()}
+let renameIndex=-1;
+function canRename(i){return Number.isInteger(i)&&i>=0&&i<MISSIONS.length&&(mode==="student"||mode==="demo"||mode==="preview")&&!!state.names[i]}
+function renderCollection(){const t=mode==="teacher"||mode==="preview";$("collectionGrid").innerHTML=MISSIONS.map((m,i)=>'<div class="puppy-card">'+(state.names[i]||t?portrait(i):'<div class="locked-pup">🔒</div>')+'<strong>'+esc(state.names[i]||(t?m.breed:"Puppy "+(i+1)))+'</strong><small>'+esc(state.names[i]?m.breed:t?"Teacher preview":"Rescue mission "+(i+1))+'</small>'+(canRename(i)?renameIndex===i?'<div class="rename-editor"><label for="renamePup">New name</label><input id="renamePup" type="text" maxlength="40" value="'+esc(state.names[i])+'" onkeydown="if(event.key===\'Enter\')saveRename('+i+')"><div class="rename-actions"><button class="primary" onclick="saveRename('+i+')">Save name</button><button class="secondary" onclick="cancelRename()">Cancel</button></div><p id="renameStatus" class="status" aria-live="polite"></p></div>':'<button class="secondary rename-btn" onclick="startRename('+i+')">✏️ Rename puppy</button>':"")+'</div>').join("")}
+function startRename(i){if(!canRename(i))return;renameIndex=i;renderCollection();const a=$("renamePup");a?.scrollIntoView({block:"nearest",behavior:"auto"});a?.focus();a?.select()}
+function cancelRename(){renameIndex=-1;renderCollection()}
+function saveRename(i){if(!canRename(i)||renameIndex!==i)return;const name=$("renamePup")?.value.trim().slice(0,40);if(!name){$("renameStatus").textContent="Please enter a name.";return}state.names[i]=name;renameIndex=-1;queue(true);renderStudent(false);renderCollection()}
+function openCollection(i=-1){renameIndex=-1;renderCollection();if(!$("collection").open)$("collection").showModal();if(canRename(i))startRename(i)}
 $("collectionBtn").onclick=openCollection;
 // Responsive, labelled diagrams for teaching and specific math questions.
 function drawAll(root=document){root.querySelectorAll("canvas[data-visual]").forEach(c=>{try{draw(c,JSON.parse(c.dataset.visual))}catch(e){console.warn(e)}});root.querySelectorAll("canvas[data-graph]").forEach(c=>{try{drawInteractiveGraph(c,JSON.parse(c.dataset.graph),JSON.parse(c.dataset.entry))}catch(e){console.warn(e)}})}
