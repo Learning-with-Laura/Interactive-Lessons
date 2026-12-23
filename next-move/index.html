@@ -45,7 +45,7 @@ async function initializeWeeklyReview(){
   const pkg=await f.json(),unhex=v=>Uint8Array.from(v.match(/../g).map(x=>parseInt(x,16))),key=await crypto.subtle.importKey('raw',unhex(reviewKey),{name:'AES-GCM'},false,['decrypt']);
   const data=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unhex(pkg.iv)},key,unhex(pkg.ciphertext))));
   await runTransaction(db,async tx=>{const ref=sref(data.sessionId),snap=await tx.get(ref);if(!snap.exists())throw Error('Original lesson session not found.');const tracker=snap.data().tracker||{rows:[]};const byDate=new Map((tracker.rows||[]).map(r=>[r.date,r]));for(const row of data.rows){const old=byDate.get(row.date)||{};const merged={...row};for(const [k,v] of Object.entries(old))if(v!==''&&v!==null&&v!==undefined)merged[k]=v;byDate.set(row.date,merged)}const weeks=new Map((tracker.weeks||[]).map(w=>[w.start,w]));for(const w of data.weeks)if(!weeks.has(w.start))weeks.set(w.start,w);const reviews={...(tracker.reviews||{})};if(!reviews[data.review.start])reviews[data.review.start]=data.review;tx.update(ref,{tracker:{...tracker,source:tracker.source||data.source,reviewSource:data.source,rows:[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date)),weeks:[...weeks.values()],reviews,updatedAt:serverTimestamp()}})});
-  reviewKey=null;history.replaceState(null,'',location.pathname+location.search);say('Weekly tracker and review imported. Existing lesson work and tracker entries were preserved.');await showReview();
+  reviewKey=null;history.replaceState(null,'',location.pathname+location.search);const fresh=await getDoc(sref(data.sessionId));const latest={id:data.sessionId,...fresh.data()};sessionList=[latest,...sessionList.filter(x=>x.id!==data.sessionId)].sort((a,b)=>b.id.localeCompare(a.id));say('December 10–23 tracker records and discussion imported successfully. Existing lesson work and tracker entries were preserved.');showTrackerSafe();
  }finally{reviewImporting=false}
 }
 window.addEventListener('hashchange',()=>{const t=new URLSearchParams(location.hash.slice(1)).get('tracker');if(t){trackerKey=t;if(teacher)initializeTracker().catch(e=>say('Tracker import: '+e.message,true))}});
@@ -272,8 +272,10 @@ function renderTracker(){
  }
  if(!groups.length){add(el,'p',teacher?'No tracker records found. Open the private import link while signed in as instructor.':'Your instructor has not added tracker records yet.','weekly-alert');return}
  if(teacher&&!preview&&!allWeeklyReviews().length)add(el,'p','The December records have not been loaded yet. Use the one-time tracker loading link to add the handwritten records for both of you.','weekly-alert');
- for(const {group,rows,goals,title,source,start,end,plan} of groups){
- const section=add(el,'section',undefined,'panel');add(section,'h3',title||rows[0].date+' to '+rows.at(-1).date);add(section,'p',source||'Recorded activity','small');
+ groups.sort((a,b)=>b.rows[0].date.localeCompare(a.rows[0].date));
+ const chooser=add(el,'div',undefined,'weekly-alert');add(chooser,'strong','Available tracker weeks · newest first');const jumps=add(chooser,'div',undefined,'toolbar');groups.forEach((g,i)=>btn(jumps,g.title||g.rows[0].date+' to '+g.rows.at(-1).date,()=>$( 'trackerWeek'+i)?.scrollIntoView({block:'start',behavior:'auto'})));
+ for(const [weekIndex,{group,rows,goals,title,source,start,end,plan}] of groups.entries()){
+ const section=add(el,'section',undefined,'panel');section.id='trackerWeek'+weekIndex;section.style.scrollMarginTop='120px';add(section,'h3',title||rows[0].date+' to '+rows.at(-1).date);add(section,'p',source||'Recorded activity','small');
  if(plan){for(const g of plan.goals){const box=add(section,'div',undefined,'review-goal');add(box,'strong',g.label);add(box,'p',g.target)}}
  const metrics=add(section,'div',undefined,'tracker-metrics');
  const overall=allCounts(rows,goals);const card=add(metrics,'div',undefined,'tracker-metric');add(card,'strong',overall.total?Math.round(100*overall.done/overall.total)+'%':'—');add(card,'span','Recorded goal completion');add(card,'p',overall.done+' of '+overall.total+' recorded checks','small');
