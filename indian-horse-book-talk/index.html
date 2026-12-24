@@ -9,6 +9,7 @@
 </head>
 <body><main class="card"><div class="mark">BT</div><h1>Book Talk Training Lab</h1><p>Learning with Laura · NBE3U · Indian Horse</p><form id="form"><label for="code">Student access code</label><input id="code" type="password" autocomplete="off" required placeholder="Enter your private code"><button id="submit">Open lesson</button><p id="status" role="status"></p></form><p class="small">Your practice responses and recordings are private. Share only with your teacher when you choose to consent.</p></main>
 <script>
+const cleanURL=new URL(location.href);for(const key of [...cleanURL.searchParams.keys()])if(key.toLowerCase().startsWith("utm_"))cleanURL.searchParams.delete(key);if(cleanURL.href!==location.href)history.replaceState(null,"",cleanURL.pathname+cleanURL.search+cleanURL.hash);
 const endpoint="https://book-talk-training-lab.laurademe6.chatgpt.site";
 document.getElementById("form").addEventListener("submit",async event=>{
  event.preventDefault();const button=document.getElementById("submit"),status=document.getElementById("status"),code=document.getElementById("code");button.disabled=true;status.textContent="Opening your private lesson…";
