@@ -47,7 +47,7 @@ body.welcome-open{overflow:hidden}
   else window.setTimeout(finish,780);
  }
  start.addEventListener('click',enterAcademy);
- requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!exiting)timer=window.setTimeout(enterAcademy,3000);}));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!exiting)timer=window.setTimeout(enterAcademy,2500);}));
 })();
 
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
