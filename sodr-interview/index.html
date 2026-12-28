@@ -175,28 +175,44 @@ function clinicalCaseGraphic(q){
  const flow=role==='Prioritisation'?['First','Next','Escalate']:role==='Assessment'?['What do you assess?','What do you compare?']:role==='Escalation'?['Identify deterioration','Respond','Reassess']:[];
  return '<div class="clinical-graphic graphic-'+role.toLowerCase()+'" role="group" aria-label="'+esc(labels[role])+' for question '+q.id+'"><div class="record-heading"><span class="record-tag">'+esc(tag[role])+'</span><strong>'+esc(labels[role])+'</strong><small>#'+q.id+'</small></div><div class="graphic-topic">'+esc(title)+'</div><div class="graphic-observations">'+items.map(item=>'<div><span>'+esc(item[0])+'</span><strong>'+esc(item[1])+'</strong></div>').join('')+'</div>'+(flow.length?'<div class="graphic-flow">'+flow.map((x,j)=>'<div><span>'+(j+1)+'</span>'+esc(x)+'</div>').join('')+'</div>':'')+'</div>';
 }
+const restoredPhotoMap={"6":{"id":5,"kind":"Escalation"},"12":{"id":11,"kind":"Escalation"},"18":{"id":17,"kind":"Escalation"},"24":{"id":22,"kind":"Prioritisation"},"30":{"id":29,"kind":"Escalation"},"42":{"id":41,"kind":"Escalation"},"44":{"id":43,"kind":"Knowledge"},"48":{"id":47,"kind":"Escalation"},"54":{"id":53,"kind":"Escalation"},"78":{"id":77,"kind":"Escalation"},"80":{"id":81,"kind":"Assessment"},"84":{"id":83,"kind":"Escalation"},"86":{"id":85,"kind":"Knowledge"},"90":{"id":89,"kind":"Escalation"},"92":{"id":91,"kind":"Knowledge"},"96":{"id":95,"kind":"Escalation"},"110":{"id":109,"kind":"Knowledge"},"134":{"id":136,"kind":"Prioritisation"},"176":{"id":182,"kind":"Recognition"},"188":{"id":190,"kind":"Prioritisation"},"193":{"id":195,"kind":"Assessment"},"197":{"extra":"197"},"199":{"id":201,"kind":"Assessment"},"203":{"extra":"203"},"229":{"id":231,"kind":"Assessment"},"233":{"extra":"233"},"235":{"id":236,"kind":"Recognition"},"239":{"extra":"239"},"259":{"id":261,"kind":"Assessment"},"263":{"extra":"263"},"265":{"id":267,"kind":"Assessment"},"269":{"extra":"269"},"302":{"id":137,"kind":"Escalation"},"303":{"id":74,"kind":"Recognition"},"305":{"id":97,"kind":"Knowledge"},"306":{"id":94,"kind":"Prioritisation"},"312":{"id":232,"kind":"Prioritisation"},"314":{"id":153,"kind":"Assessment"},"316":{"pdf":"52"},"318":{"pdf":"53"},"320":{"pdf":"57"},"322":{"pdf":"60"},"324":{"pdf":"58"},"326":{"pdf":"59"},"328":{"pdf":"61"},"330":{"pdf":"65"},"332":{"pdf":"71"},"334":{"pdf":"70"},"336":{"id":87,"kind":"Assessment"},"338":{"pdf":"79"},"340":{"pdf":"80"},"342":{"pdf":"77"},"344":{"pdf":"75"},"346":{"pdf":"62"},"348":{"pdf":"84"},"350":{"pdf":"85"},"351":{"id":152,"kind":"Recognition"},"352":{"id":68,"kind":"Recognition"},"353":{"id":79,"kind":"Knowledge"},"354":{"id":81,"kind":"Assessment"},"358":{"id":67,"kind":"Knowledge"},"359":{"id":177,"kind":"Assessment"},"360":{"id":165,"kind":"Assessment"},"362":{"extra":"extra0"},"363":{"pdf":"98"},"364":{"id":212,"kind":"Recognition"},"370":{"pdf":"114"},"372":{"pdf":"115"},"374":{"pdf":"116"},"375":{"pdf":"116"},"376":{"pdf":"116"},"379":{"id":7,"kind":"Knowledge"},"382":{"id":163,"kind":"Knowledge"},"384":{"id":19,"kind":"Knowledge"},"385":{"id":151,"kind":"Knowledge"},"387":{"id":2,"kind":"Recognition"},"388":{"id":3,"kind":"Assessment"},"389":{"id":187,"kind":"Knowledge"},"391":{"id":191,"kind":"Escalation"},"393":{"id":167,"kind":"Escalation"},"394":{"id":164,"kind":"Recognition"},"399":{"id":116,"kind":"Recognition"},"400":{"id":115,"kind":"Knowledge"},"401":{"id":260,"kind":"Recognition"},"402":{"id":262,"kind":"Prioritisation"},"403":{"id":230,"kind":"Recognition"},"404":{"id":255,"kind":"Assessment"},"405":{"id":256,"kind":"Prioritisation"},"408":{"id":145,"kind":"Knowledge"},"410":{"id":169,"kind":"Knowledge"},"412":{"id":258,"kind":"Teaching"},"414":{"id":231,"kind":"Assessment"},"415":{"id":26,"kind":"Recognition"},"416":{"id":25,"kind":"Knowledge"},"418":{"id":272,"kind":"Recognition"}};
+function restoredSrc(q){
+ const ref=restoredPhotoMap[q.id];
+ if(!ref)return '';
+ if(ref.pdf)return window.SODR_ORIENTATION_IMAGES?.[ref.pdf]||'';
+ if(ref.extra)return window.SODR_RESTORED_EXTRA?.[ref.extra]||'';
+ return window.SODR_CASE_IMAGES?.[ref.id]||'';
+}
 function casePhotoHTML(q){
- if(clinicalGraphicOnly.has(q.id))return clinicalCaseGraphic(q);const src=window.SODR_CASE_IMAGES?.[q.id];
+ const restored=restoredSrc(q);
+ if(restored)return '<img class="case-visual-photo" src="'+esc(restored)+'" alt="Clinical context for this question" width="300" height="300">';
+ if(clinicalGraphicOnly.has(q.id)||restoredPhotoMap[q.id])return clinicalCaseGraphic(q);
+ const src=window.SODR_CASE_IMAGES?.[q.id];
  if(src)return '<img class="case-visual-photo" src="'+esc(src)+'" alt="Clinical context for this question" width="300" height="300">';
  return '<div class="case-visual-pending" aria-live="polite">Loading clinical image…</div>';
 }
 function hydrateScene(){
- if(!current||current.id>276||clinicalGraphicOnly.has(current.id)||!document.getElementById('caseVisualSlot'))return;
- let q=current,slot=document.getElementById('caseVisualSlot'),file=photoFile(q);
- if(window.SODR_CASE_IMAGES?.[q.id]){slot.innerHTML=casePhotoHTML(q);return;}
+ if(!current||!document.getElementById('caseVisualSlot'))return;
+ let q=current,slot=document.getElementById('caseVisualSlot'),ref=restoredPhotoMap[q.id];
+ if(restoredSrc(q)||q.unitAligned&&q.packageImage)return;
+ if(!ref?.id&&(q.unitAligned||q.id>276||clinicalGraphicOnly.has(q.id)))return;
+ const source=ref?.id?ref:q,file=photoFile(source);
+ const apply=()=>{
+  if(current?.id!==q.id||!slot.isConnected)return;
+  if(q.unitAligned){if(restoredSrc(q))slot.outerHTML=orientationScene(q);return;}
+  if(restoredSrc(q)||window.SODR_CASE_IMAGES?.[q.id])slot.innerHTML=casePhotoHTML(q);
+  else slot.innerHTML=clinicalCaseGraphic(q);
+ };
+ if(window.SODR_CASE_IMAGES?.[source.id]){apply();return;}
  if(!visualAssets.has(file)){
   visualAssets.set(file,new Promise(resolve=>{
    let script=document.createElement('script');script.src=file;script.async=true;
    script.onload=()=>resolve(true);script.onerror=()=>resolve(false);document.head.append(script);
   }));
  }
- visualAssets.get(file).then(()=>{
-  if(current?.id!==q.id||!slot.isConnected)return;
-  if(window.SODR_CASE_IMAGES?.[q.id])slot.innerHTML=casePhotoHTML(q);
-  else slot.innerHTML=clinicalCaseGraphic(q);
- });
+ visualAssets.get(file).then(apply);
 }
-function orientationScene(q){let src=window.SODR_ORIENTATION_IMAGES?.[q.packageImage];let clean=q.case||q.question;let parts=clean.split(/(?<=[.!?])\s+/).filter(Boolean);let context=parts.length>1?parts.slice(0,-1):parts;return '<figure class="case-visual orientation-scene">'+(src?'<img class="orientation-photo" src="'+esc(src)+'" alt="Clinical equipment or finding for this question">':'<div class="clinical-graphic"><div class="record-heading"><span class="record-tag">CASE</span><strong>'+esc(q.visualPrompt||'Clinical context')+'</strong></div><div class="graphic-observations">'+context.map((p,i)=>'<div><span>'+ (i?'Additional information':'Situation')+'</span><strong>'+esc(p)+'</strong></div>').join('')+'</div></div>')+'</figure>'}
+function orientationScene(q){let src=window.SODR_ORIENTATION_IMAGES?.[q.packageImage]||restoredSrc(q);let clean=q.case||q.question;let parts=clean.split(/(?<=[.!?])\s+/).filter(Boolean);let context=parts.length>1?parts.slice(0,-1):parts;return '<figure class="case-visual orientation-scene" id="caseVisualSlot">'+(src?'<img class="orientation-photo" src="'+esc(src)+'" alt="Clinical equipment or finding for this question">':'<div class="clinical-graphic"><div class="record-heading"><span class="record-tag">CASE</span><strong>'+esc(q.visualPrompt||'Clinical context')+'</strong></div><div class="graphic-observations">'+context.map((p,i)=>'<div><span>'+ (i?'Additional information':'Situation')+'</span><strong>'+esc(p)+'</strong></div>').join('')+'</div></div>')+'</figure>'}
 function scene(q){
  if(q.unitAligned)return orientationScene(q);if(q.id>276)return numericScene(q);
  let vals=['Knowledge','Teaching'].includes(q.kind)?[]:caseMetrics(q);
@@ -280,6 +296,7 @@ function resources(){let links=[['Holland Bloorview SODR admission criteria','ht
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
 </script>
 <script src="./orientation-visuals.js?v=20261228"></script>
+<script src="./restored-visuals.js?v=20261228b"></script>
 <script type="module">
 import {noteLessonOpening} from '../shared/lesson-open-events.js';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
